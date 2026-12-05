@@ -1,7 +1,7 @@
 {
   "continue_on_dirty": true,
   "failed_step": "",
-  "finished_at": "2026-11-20T20:31:55Z",
+  "finished_at": "2026-12-05T19:43:29Z",
   "log_file": "reports\\optimized-knowledge-cycle.log",
   "readiness": {
     "applied": false,
@@ -76,16 +76,13 @@
         {
           "dirty_count": 2,
           "id": "xenios-finances"
-        },
-        {
-          "dirty_count": 6,
-          "id": "xmed"
         }
       ],
       "harvested_repositories": [
         "auto_learning_agent",
         "graphify",
-        "orsi"
+        "orsi",
+        "xmed"
       ],
       "missing_required_record_families": {}
     },
@@ -98,7 +95,7 @@
         "passed": true
       },
       {
-        "detail": "7857/8192 bytes",
+        "detail": "7856/8192 bytes",
         "name": "optimized_agents_within_byte_budget",
         "passed": true
       },
@@ -118,40 +115,40 @@
         "passed": true
       },
       {
-        "detail": "delta=10378",
+        "detail": "delta=505",
         "name": "optimized_tokens_materially_below_legacy",
         "passed": true
       },
       {
-        "detail": "18 dirty blocker(s)",
+        "detail": "17 dirty blocker(s)",
         "name": "no_dirty_blockers",
         "passed": false
       }
     ],
-    "generated_at": "2026-11-20T20:31:55Z",
+    "generated_at": "2026-12-05T19:43:29Z",
     "optimized_agents_exists": true,
-    "optimized_agents_sha256": "18b037d9f5de4e6b21c495663de7e2f88a6b7c8f8ff98d395dfd03c89c2deb70",
+    "optimized_agents_sha256": "7ab2c67df9b88368a3dcf0770232d31f905350f772ba5c6086c8da7c308a9689",
     "requires_explicit_user_approval": true,
     "token_delta": {
-      "delta_tokens": 10378,
-      "legacy_master_agents_estimated_tokens": 12323,
+      "delta_tokens": 505,
+      "legacy_master_agents_estimated_tokens": 2450,
       "materially_below_legacy": true,
       "optimized_master_agents_estimated_tokens": 1945
     }
   },
   "skip_dependency_audit": false,
   "skip_graphify": false,
-  "started_at": "2026-11-20T20:23:54Z",
+  "started_at": "2026-12-05T19:35:13Z",
   "state_dirty_blockers": {
     "auto_learning_agent": {
       "branch": "main",
       "candidate_count": 34,
-      "commit": "567523b8b47506c8dc11b6beda0a5f49cdd269f0",
-      "digest": "ec79884ad01241a9ebb965743d040381defc534b9627b6a8b383621c7e2d30de",
-      "dirty": "",
-      "dirty_count": 0,
-      "file_count": 689,
-      "fingerprinted_at": "2026-11-20T20:27:53Z",
+      "commit": "4f84475403b6c8056238cf4d18f200eb3912884b",
+      "digest": "f14f916e4cf03173621637dcce429434fe8dcfcbbf9b050c915d3d60c9d782cf",
+      "dirty": "D  .agents/skills/ui-design-engineering/SKILL.md\nD  .agents/skills/ui-design-engineering/agents/openai.yaml\nD  .agents/skills/ui-design-engineering/references/design-brief.md\nD  .agents/skills/ui-design-engineering/references/quality-rubric.md\nD  .agents/skills/ui-design-engineering/references/visual-workflow.md\n M .codex/agents/knowledge-synthesizer.toml\n M .codex/agents/quality_release_reviewer.toml\n M .codex/agents/reliability_operations_reviewer.toml\n M .codex/agents/repository-harvester.toml\n M .codex/agents/security_boundary_reviewer.toml\n M .codex/agents/systems_architect.toml\n M .codex/agents/ui_design_engineer.toml\n M .codex/agents/verifier.toml\n M .codex/agents/workflow-router.toml\n M .cursor/rules/graphify.mdc\n M .cursor/rules/repo-verification.mdc\n M .gitignore\n M AGENTS.md\n M APPLY-EVERYTHING.cmd\n M APPLY-EVERYTHING.ps1\nD  \"Codex Orchestrator Setup.pdf\"\n M README.md\nD  \"Update Codex and Cursor.pdf\"\nD  agent-knowledge-export.zip\n A agents/knowledge-synthesizer.toml\n A agents/luna_worker.toml\n A agents/quality_release_reviewer.toml\n A agents/reliability_operations_reviewer.toml\n A agents/repository-harvester.toml\n A agents/security_boundary_reviewer.toml\n A agents/sol_specialist.toml\n A agents/systems_architect.toml\n A agents/terra_worker.toml\n A agents/ui_design_engineer.toml\n A agents/verifier.toml\n A agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260709T115514Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260709T115514Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260709T120209Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260709T120209Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260709T120209Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260709T120209Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260709T120812Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260709T120812Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260709T120812Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260709T120812Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260710T153858Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260710T153858Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260710T153858Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260710T153858Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260710T162506Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260710T162506Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260710T162506Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260710T162506Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260711T080155Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260711T080155Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260711T080155Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260711T080155Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260716T171416Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260716T171416Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260716T171416Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260716T171416Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T212442Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T212442Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T212442Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T212442Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T213024Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T213024Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T213024Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T213024Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T213231Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T213231Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T213231Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T213231Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T214053Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T214053Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T214053Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260803T214053Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20260805T193720Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260805T193720Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20260805T193720Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20260805T193720Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20261114T115146Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20261114T115146Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20261114T115146Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/08-operator-progress-logs.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/active/cursor/rules/09-athos-it-department.mdc\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20261114T115146Z/master/codex/skills.md\nD  backups/legacy-pre-optimized/20261114T122331Z/active/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20261114T122331Z/active/codex/config.toml\nD  backups/legacy-pre-optimized/20261114T122331Z/active/codex/skills.md\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/00-orchestration.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/01-git-pr-quality.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/02-propagation-scaffold.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/03-stack-catalog.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/04-markitdown-read-path.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/05-tqdm-progress.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/06-orchestrator-knowledge.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/07-graphify.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/08-operator-progress-logs.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/09-athos-it-department.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/active/cursor/rules/10-humanize-deliverables.mdc\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/AGENTS.md\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/agents/knowledge-synthesizer.toml\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/agents/repository-harvester.toml\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/agents/verifier.toml\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/agents/workflow-router.toml\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/config.toml\nD  backups/legacy-pre-optimized/20261114T122331Z/master/codex/skills.md\n M docs/GRAPHIFY.md\n M docs/ui-design-engineer.md\n M knowledge/INDEX.md\n M knowledge/catalog.jsonl\n M knowledge/pending/auto-learning-agent-repository-constraints.json\n M knowledge/pending/auto-learning-agent-repository-profile.json\n M knowledge/pending/auto-learning-agent-source-map.json\n M knowledge/pending/auto-learning-agent-stack-dependency-profile.json\n M knowledge/pending/auto-learning-agent-verification-command-1.json\n M knowledge/pending/auto-learning-agent-verification-command-10.json\n M knowledge/pending/auto-learning-agent-verification-command-11.json\n M knowledge/pending/auto-learning-agent-verification-command-12.json\n M knowledge/pending/auto-learning-agent-verification-command-13.json\n M knowledge/pending/auto-learning-agent-verification-command-14.json\n M knowledge/pending/auto-learning-agent-verification-command-15.json\n M knowledge/pending/auto-learning-agent-verification-command-16.json\n M knowledge/pending/auto-learning-agent-verification-command-17.json\n M knowledge/pending/auto-learning-agent-verification-command-18.json\n M knowledge/pending/auto-learning-agent-verification-command-19.json\n M knowledge/pending/auto-learning-agent-verification-command-2.json\n M knowledge/pending/auto-learning-agent-verification-command-20.json\n M knowledge/pending/auto-learning-agent-verification-command-21.json\n M knowledge/pending/auto-learning-agent-verification-command-22.json\n M knowledge/pending/auto-learning-agent-verification-command-23.json\n M knowledge/pending/auto-learning-agent-verification-command-3.json\n M knowledge/pending/auto-learning-agent-verification-command-4.json\n M knowledge/pending/auto-learning-agent-verification-command-5.json\n M knowledge/pending/auto-learning-agent-verification-command-6.json\n M knowledge/pending/auto-learning-agent-verification-command-7.json\n M knowledge/pending/auto-learning-agent-verification-command-8.json\n M knowledge/pending/auto-learning-agent-verification-command-9.json\n M knowledge/pending/auto-learning-agent-verification-profile.json\n M knowledge/pending/auto-learning-agent-workflow-federated-orchestrator-startup.json\n M knowledge/pending/auto-learning-agent-workflow-governed-graphify-integration.json\n M knowledge/pending/auto-learning-agent-workflow-local-mvp-orchestrator-bootstrap.json\n M knowledge/pending/auto-learning-agent-workflow-optimized-knowledge-cycle-and-cutover.json\n M knowledge/pending/auto-learning-agent-workflow-risk-triggered-systems-engineering-review.json\n M knowledge/pending/auto-learning-agent-workflow-ui-design-engineering.json\n M knowledge/pending/xmed-repository-profile.json\n M knowledge/pending/xmed-source-map.json\n M knowledge/pending/xmed-stack-dependency-profile.json\n M knowledge/pending/xmed-verification-profile.json\n M master/codex/AGENTS.md\n M master/codex/agents/workflow-router.toml\n M master/codex/config.toml\n M master/codex/skills.md\n M master/cursor/rules/00-orchestration.mdc\n M master/cursor/rules/02-propagation-scaffold.mdc\n M master/cursor/rules/03-stack-catalog.mdc\n M master/cursor/rules/05-tqdm-progress.mdc\n M master/cursor/rules/07-graphify.mdc\n M master/optimized/agents/skills/ui-design-engineering/SKILL.md\n M master/optimized/agents/skills/ui-design-engineering/references/visual-workflow.md\n M master/optimized/codex/AGENTS.md\n M master/optimized/codex/agents/quality_release_reviewer.toml\n M master/optimized/codex/agents/reliability_operations_reviewer.toml\n M master/optimized/codex/agents/security_boundary_reviewer.toml\n M master/optimized/codex/agents/systems_architect.toml\n M master/optimized/codex/agents/ui_design_engineer.toml\n M master/optimized/cursor/rules/07-graphify.mdc\n M reports/optimized-cutover-readiness.json\n M reports/optimized-knowledge-cycle-summary.json\n M requirements.txt\nD  scripts/apply-everything.ps1\nD  scripts/audit-windows-drive.ps1\nD  scripts/audit-windows-storage.ps1\nD  scripts/audit_context_budget.py\nD  scripts/audit_dependency_catalog.py\nD  scripts/audit_global_instructions.py\nD  scripts/audit_windows_drive.py\nD  scripts/audit_windows_storage.py\nD  scripts/console_style.py\nD  scripts/discover_repositories.py\n A scripts/graphify/__init__.py\n A scripts/graphify/propagate_graphify_integration.py\n A scripts/graphify/query_graph.py\n A scripts/graphify/run_graphify_cycle.py\n A scripts/graphify/run_graphify_mcp.py\nD  scripts/harvest_repositories.py\n A scripts/lib/__init__.py\n A scripts/lib/bootstrap.py\n A scripts/lib/console_style.py\n A scripts/lib/operator_progress.py\n A scripts/lib/orchestrator_common.py\nD  scripts/operator_progress.py\nD  scripts/orchestrator_common.py\n A scripts/pipeline/__init__.py\n A scripts/pipeline/apply-everything.ps1\n A scripts/pipeline/audit_context_budget.py\n A scripts/pipeline/audit_dependency_catalog.py\n A scripts/pipeline/audit_global_instructions.py\n A scripts/pipeline/discover_repositories.py\n A scripts/pipeline/harvest_repositories.py\n A scripts/pipeline/plan_optimized_cutover.py\n A scripts/pipeline/promote_knowledge.py\n A scripts/pipeline/retrieve_knowledge.py\n A scripts/pipeline/retrieve_knowledge_for_repo.py\n A scripts/pipeline/run-optimized-cutover.ps1\n A scripts/pipeline/run-optimized-knowledge-cycle.ps1\n A scripts/pipeline/run-startup.ps1\n A scripts/pipeline/run_optimized_cutover.py\n A scripts/pipeline/run_optimized_knowledge_cycle.py\n A scripts/pipeline/run_orchestrator_pipeline.py\n A scripts/pipeline/run_startup.py\n A scripts/pipeline/sync_codex_runtime.ps1\n A scripts/pipeline/upgrade_repository_lockfiles.py\n A scripts/pipeline/validate_codex_config.py\n A scripts/pipeline/validate_codex_routing.ps1\n A scripts/pipeline/validate_codex_routing.py\nD  scripts/plan_optimized_cutover.py\nD  scripts/promote_knowledge.py\nD  scripts/propagate_graphify_integration.py\nD  scripts/propagate_orchestrator_retrieval_hints.py\n A scripts/publication/__init__.py\n A scripts/publication/propagate_orchestrator_retrieval_hints.py\n A scripts/publication/publish_global_rules.py\n A scripts/publication/synthesize_top_level_instructions.py\nD  scripts/publish_global_rules.py\nD  scripts/query_graph.py\nD  scripts/retrieve_knowledge.py\nD  scripts/retrieve_knowledge_for_repo.py\nD  scripts/run-optimized-cutover.ps1\nD  scripts/run-optimized-knowledge-cycle.ps1\nD  scripts/run-startup.ps1\nD  scripts/run_graphify_cycle.py\nD  scripts/run_graphify_mcp.py\nD  scripts/run_optimized_cutover.py\nD  scripts/run_optimized_knowledge_cycle.py\nD  scripts/run_orchestrator_pipeline.py\nD  scripts/run_startup.py\nD  scripts/sync_codex_runtime.ps1\nD  scripts/synthesize_top_level_instructions.py\nD  scripts/validate_codex_config.py\nD  scripts/validate_codex_routing.ps1\nD  scripts/validate_codex_routing.py\n M skills.md\n A skills/document-read-path/SKILL.md\n A skills/humanize-text/SKILL.md\n A skills/humanize-text/references/domain-profiles.md\n A skills/humanize-text/references/pattern-catalog.md\n A skills/humanize-text/scripts/audit_prose.py\n A skills/lead-scraper/SKILL.md\n A skills/office-com-deliverable/SKILL.md\n A skills/orchestrator-knowledge/SKILL.md\n A skills/python-environment/SKILL.md\n A skills/repository-scaffold/SKILL.md\n A skills/stack-selection/SKILL.md\n A skills/ui-design-engineering/SKILL.md\n A skills/ui-design-engineering/agents/openai.yaml\n A skills/ui-design-engineering/references/design-brief.md\n A skills/ui-design-engineering/references/quality-rubric.md\n A skills/ui-design-engineering/references/template-patterns.md\n A skills/ui-design-engineering/references/visual-workflow.md\n M state/repository-snapshots.json\nD  templates/skills/humanize-text/SKILL.md\nD  templates/skills/humanize-text/references/domain-profiles.md\nD  templates/skills/humanize-text/references/pattern-catalog.md\nD  templates/skills/humanize-text/scripts/audit_prose.py\n M tests/test_audit_prose.py\n M tests/test_orchestrator_mvp.py\n M tests/test_ui_design_engineer.py\nD  tests/test_windows_drive_audit.py\nD  tests/test_windows_storage_audit.py\n?? .codex/agents/luna_worker.toml\n?? .codex/agents/sol_specialist.toml\n?? .codex/agents/terra_worker.toml\n?? master/codex/agents/luna_worker.toml\n?? master/codex/agents/quality_release_reviewer.toml\n?? master/codex/agents/reliability_operations_reviewer.toml\n?? master/codex/agents/security_boundary_reviewer.toml\n?? master/codex/agents/sol_specialist.toml\n?? master/codex/agents/systems_architect.toml\n?? master/codex/agents/terra_worker.toml\n?? master/cursor/rules/08-operator-progress-logs.mdc\n?? master/cursor/rules/09-athos-it-department.mdc\n?? master/cursor/rules/10-humanize-deliverables.mdc\n?? master/optimized/agents/skills/ui-design-engineering/references/template-patterns.md\n?? reports/windows-drive-inventory.csv\n?? reports/windows-storage-inventory.csv\n?? scripts/__init__.py\n?? tests/test_upgrade_repository_lockfiles.py",
+      "dirty_count": 468,
+      "file_count": 457,
+      "fingerprinted_at": "2026-12-05T19:39:15Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "harvested",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent",
@@ -164,7 +161,7 @@
       "dirty": "M AGENTS.md",
       "dirty_count": 1,
       "file_count": 206,
-      "fingerprinted_at": "2026-11-20T20:27:56Z",
+      "fingerprinted_at": "2026-12-05T19:39:18Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\3d-printing",
@@ -177,7 +174,7 @@
       "dirty": "M AGENTS.md\n M cyprus_transplant/film/src/Journey.tsx\n M cyprus_transplant/film/storyboard.md\n M cyprus_transplant/scripts/build_public_manuscript_pdf.py\n M cyprus_transplant/web/e2e/app.spec.ts\n M cyprus_transplant/web/e2e/data-studio.spec.ts\n M cyprus_transplant/web/e2e/population-flow.spec.ts\n M cyprus_transplant/web/e2e/public-release.spec.ts\n M cyprus_transplant/web/eslint.config.mjs\n M cyprus_transplant/web/playwright.config.ts\n M cyprus_transplant/web/public/film/captions.vtt\n M cyprus_transplant/web/public/film/cyprus-journey-desktop.mp4\n M cyprus_transplant/web/public/film/cyprus-journey-desktop.webm\n M cyprus_transplant/web/public/film/cyprus-journey-mobile.mp4\n M cyprus_transplant/web/public/film/cyprus-journey-mobile.webm\n M cyprus_transplant/web/src/app/page.tsx\n M cyprus_transplant/web/src/app/reference-classifier/page.tsx\n M cyprus_transplant/web/src/app/research/page.tsx\n M cyprus_transplant/web/src/components/charts/DashboardCharts.tsx\n M cyprus_transplant/web/src/components/data-studio/DataStudio.tsx\n M cyprus_transplant/web/src/components/data-studio/ResultsDashboard.tsx\n M cyprus_transplant/web/src/components/film/FilmPlayer.tsx\n M cyprus_transplant/web/src/components/layout/HistoricalPageNotice.tsx\n M cyprus_transplant/web/src/components/layout/SiteFooter.tsx\n M cyprus_transplant/web/src/components/layout/SiteHeader.tsx\n M cyprus_transplant/web/src/components/policy-studio/CalculationFlow.tsx\n M cyprus_transplant/web/src/components/policy-studio/PopulationCharts.tsx\n M cyprus_transplant/web/src/components/policy-studio/PopulationInputs.tsx\n M cyprus_transplant/web/src/components/policy-studio/PopulationSensitivitySuite.tsx\n M cyprus_transplant/web/src/components/policy-studio/PopulationStudio.tsx\n M cyprus_transplant/web/src/components/workflow/ClinicalPolicyFlow.tsx\n M cyprus_transplant/web/src/components/workflow/workflowSteps.ts\n M cyprus_transplant/web/src/content/filmTranscript.ts\n M cyprus_transplant/web/src/domain/modelApi.ts\n M cyprus_transplant/web/tests/components/FilmPlayer.test.tsx\n M cyprus_transplant/web/tests/components/clinicalPolicyFlow.test.tsx\n M cyprus_transplant/web/tests/components/m3PolicyStudio.test.tsx\n M cyprus_transplant/web/tests/components/policyStudio.test.tsx\n M cyprus_transplant/web/tests/components/populationInputs.test.tsx\n M cyprus_transplant/web/tests/dataStudio.test.ts\n?? cyprus_transplant/manuscript/drafts/manuscript_v0.4.md\n?? cyprus_transplant/manuscript/v0.4/\n?? cyprus_transplant/scripts/build_manuscript_v0_4.py\n?? cyprus_transplant/tests/test_manuscript_v0_4.py\n?? cyprus_transplant/web/public/research/current-manuscript.json\n?? cyprus_transplant/web/public/research/manuscript-v0.4-release-manifest.json\n?? cyprus_transplant/web/public/research/manuscript-v0.4-review.pdf\n?? cyprus_transplant/web/tests/components/populationCharts.test.tsx\n?? tmp/",
       "dirty_count": 49,
       "file_count": 637,
-      "fingerprinted_at": "2026-11-20T20:28:06Z",
+      "fingerprinted_at": "2026-12-05T19:39:28Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\campania_transplant",
@@ -190,7 +187,7 @@
       "dirty": "M .graphifyignore\n M AGENTS.md\n?? .cursor/rules/graphify.mdc",
       "dirty_count": 3,
       "file_count": 64,
-      "fingerprinted_at": "2026-11-20T20:28:07Z",
+      "fingerprinted_at": "2026-12-05T19:39:29Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\CV",
@@ -203,7 +200,7 @@
       "dirty": "M AGENTS.md\n M src/general_surgery_notes/ooxml.py\n M src/general_surgery_notes/overrides.py\n M src/general_surgery_notes/processing.py\n M src/general_surgery_notes/verification.py\n M tests/test_ooxml.py\n M tests/test_overrides.py\n M tests/test_processing.py\n?? config/overrides/trauma.toml",
       "dirty_count": 9,
       "file_count": 42,
-      "fingerprinted_at": "2026-11-20T20:28:08Z",
+      "fingerprinted_at": "2026-12-05T19:39:30Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\General_surgery_notes",
@@ -216,7 +213,7 @@
       "dirty": "M .cursor/rules/graphify.mdc\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 8,
-      "fingerprinted_at": "2026-11-20T20:28:08Z",
+      "fingerprinted_at": "2026-12-05T19:39:30Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\general_work",
@@ -229,7 +226,7 @@
       "dirty": "M AGENTS.md",
       "dirty_count": 1,
       "file_count": 27,
-      "fingerprinted_at": "2026-11-20T20:28:09Z",
+      "fingerprinted_at": "2026-12-05T19:39:31Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\google_sheet_appscript_connector",
@@ -256,7 +253,7 @@
       "dirty": "M .cursor/rules/graphify.mdc\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 34,
-      "fingerprinted_at": "2026-11-20T20:28:18Z",
+      "fingerprinted_at": "2026-12-05T19:39:41Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\Investment_binance",
@@ -269,7 +266,7 @@
       "dirty": "M .cursor/rules/graphify.mdc\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 172,
-      "fingerprinted_at": "2026-11-20T20:28:23Z",
+      "fingerprinted_at": "2026-12-05T19:39:52Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\kidney_federico",
@@ -282,7 +279,7 @@
       "dirty": "M .gitignore\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 10636,
-      "fingerprinted_at": "2026-11-20T20:31:21Z",
+      "fingerprinted_at": "2026-12-05T19:42:56Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\OmniRoute",
@@ -291,12 +288,12 @@
     "orsi": {
       "branch": "main",
       "candidate_count": 53,
-      "commit": "a6fa3a1dd1bd54a839e39de754261fef6faae6c7",
-      "digest": "591aecaa1659a97cfcb0c29f88ca0608c0014503abf344d962ff402aec949430",
+      "commit": "c138270a82be86733a54e53bced52380214ef4a4",
+      "digest": "e0f3693e20fc12868bf4bc692b3c527f81e20b5f249b7711c6e6660a1beb42b8",
       "dirty": "",
       "dirty_count": 0,
-      "file_count": 691,
-      "fingerprinted_at": "2026-11-20T20:31:26Z",
+      "file_count": 735,
+      "fingerprinted_at": "2026-12-05T19:43:00Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "harvested",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\ORSI",
@@ -309,7 +306,7 @@
       "dirty": "M .gitignore\n M AGENTS.md\n?? .cursor/rules/graphify.mdc\n?? .graphifyignore",
       "dirty_count": 4,
       "file_count": 159,
-      "fingerprinted_at": "2026-11-20T20:31:30Z",
+      "fingerprinted_at": "2026-12-05T19:43:04Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\ponytail",
@@ -322,7 +319,7 @@
       "dirty": "M AGENTS.md",
       "dirty_count": 1,
       "file_count": 222,
-      "fingerprinted_at": "2026-11-20T20:31:33Z",
+      "fingerprinted_at": "2026-12-05T19:43:05Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\practice-ops-dashboard",
@@ -335,7 +332,7 @@
       "dirty": "M .cursor/rules/graphify.mdc\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 64,
-      "fingerprinted_at": "2026-11-20T20:31:34Z",
+      "fingerprinted_at": "2026-12-05T19:43:06Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\PS_robot_adaptor",
@@ -348,7 +345,7 @@
       "dirty": "M .gitignore\n M AGENTS.md\n?? .graphifyignore",
       "dirty_count": 3,
       "file_count": 121,
-      "fingerprinted_at": "2026-11-20T20:31:36Z",
+      "fingerprinted_at": "2026-12-05T19:43:08Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\skills",
@@ -361,7 +358,7 @@
       "dirty": "M .cursor/rules/graphify.mdc\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 33,
-      "fingerprinted_at": "2026-11-20T20:31:37Z",
+      "fingerprinted_at": "2026-12-05T19:43:09Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\travel_agent",
@@ -374,7 +371,7 @@
       "dirty": "M .gitignore\n M AGENTS.md\n?? .cursor/rules/graphify.mdc\n?? .graphifyignore",
       "dirty_count": 4,
       "file_count": 10,
-      "fingerprinted_at": "2026-11-20T20:31:37Z",
+      "fingerprinted_at": "2026-12-05T19:43:09Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\video_fixer",
@@ -387,7 +384,7 @@
       "dirty": "M AGENTS.md",
       "dirty_count": 1,
       "file_count": 146,
-      "fingerprinted_at": "2026-11-20T20:31:39Z",
+      "fingerprinted_at": "2026-12-05T19:43:11Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\X_booking",
@@ -400,7 +397,7 @@
       "dirty": "M .cursor/rules/graphify.mdc\n M AGENTS.md",
       "dirty_count": 2,
       "file_count": 44,
-      "fingerprinted_at": "2026-11-20T20:31:40Z",
+      "fingerprinted_at": "2026-12-05T19:43:13Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
       "harvest_status": "blocked_dirty_worktree",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\Xenios_FInances",
@@ -408,14 +405,15 @@
     },
     "xmed": {
       "branch": "dev01",
-      "commit": "92210a8114494a4817d29f9c4188643746b6d7f5",
-      "digest": "01892ec558e8a5e93fb9fb626a8bd2965e63ca970b1ac6f9062e463324bb7c39",
-      "dirty": "M AGENTS.md\n M docs/CLINICAL_WORKFLOWS.md\n M docs/IMPLEMENTATION_STATUS.md\n M docs/M34_INVENTORY.md\n M docs/M34_TABLE_COUNTS.md\n?? z.txt",
-      "dirty_count": 6,
-      "file_count": 418,
-      "fingerprinted_at": "2026-11-20T20:31:50Z",
+      "candidate_count": 4,
+      "commit": "a6970fa561ff83c2157e8fe2a0e0eda6ec19dd88",
+      "digest": "8b353d1684e2e921851700db77ded57dd619b0bee81770155781c444b025ce90",
+      "dirty": "",
+      "dirty_count": 0,
+      "file_count": 533,
+      "fingerprinted_at": "2026-12-02T08:41:09Z",
       "harvest_schema_version": "safe-repo-knowledge-v5",
-      "harvest_status": "blocked_dirty_worktree",
+      "harvest_status": "harvested",
       "path": "C:\\Users\\ppyxe\\Documents\\GitHub\\XMED",
       "remote": "https://github.com/medphys23/XMED.git"
     }
@@ -425,86 +423,86 @@
     {
       "command": [
         "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent\\.venv\\Scripts\\python.exe",
-        "scripts/discover_repositories.py",
+        "scripts/pipeline/discover_repositories.py",
         "--write-registry"
       ],
-      "elapsed_seconds": 3.578,
+      "elapsed_seconds": 4.0,
       "exit_code": 0,
-      "finished_at": "2026-11-20T20:23:58Z",
+      "finished_at": "2026-12-05T19:35:17Z",
       "name": "discover repositories",
       "output_lines": 21,
-      "started_at": "2026-11-20T20:23:55Z"
+      "started_at": "2026-12-05T19:35:13Z"
     },
     {
       "command": [
         "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent\\.venv\\Scripts\\python.exe",
-        "scripts/run_graphify_cycle.py",
+        "scripts/graphify/run_graphify_cycle.py",
         "--reports-dir",
         "reports"
       ],
-      "elapsed_seconds": 232.922,
+      "elapsed_seconds": 237.204,
       "exit_code": 0,
-      "finished_at": "2026-11-20T20:27:51Z",
+      "finished_at": "2026-12-05T19:39:14Z",
       "name": "refresh repository graphs",
       "output_lines": 85,
-      "started_at": "2026-11-20T20:23:58Z"
+      "started_at": "2026-12-05T19:35:17Z"
     },
     {
       "command": [
         "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent\\.venv\\Scripts\\python.exe",
-        "scripts/harvest_repositories.py"
+        "scripts/pipeline/harvest_repositories.py"
       ],
-      "elapsed_seconds": 238.89,
+      "elapsed_seconds": 249.235,
       "exit_code": 0,
-      "finished_at": "2026-11-20T20:31:50Z",
+      "finished_at": "2026-12-05T19:43:23Z",
       "name": "harvest repositories",
-      "output_lines": 32,
-      "started_at": "2026-11-20T20:27:51Z"
+      "output_lines": 33,
+      "started_at": "2026-12-05T19:39:14Z"
     },
     {
       "command": [
         "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent\\.venv\\Scripts\\python.exe",
-        "scripts/audit_dependency_catalog.py",
+        "scripts/pipeline/audit_dependency_catalog.py",
         "--reports-dir",
         "reports"
       ],
-      "elapsed_seconds": 3.14,
+      "elapsed_seconds": 3.344,
       "exit_code": 0,
-      "finished_at": "2026-11-20T20:31:53Z",
+      "finished_at": "2026-12-05T19:43:27Z",
       "name": "audit dependency catalog",
       "output_lines": 2,
-      "started_at": "2026-11-20T20:31:50Z"
+      "started_at": "2026-12-05T19:43:24Z"
     },
     {
       "command": [
         "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent\\.venv\\Scripts\\python.exe",
-        "scripts/synthesize_top_level_instructions.py",
+        "scripts/publication/synthesize_top_level_instructions.py",
         "--preview",
         "--profile",
         "optimized",
         "--reports-dir",
         "reports"
       ],
-      "elapsed_seconds": 1.579,
+      "elapsed_seconds": 1.75,
       "exit_code": 0,
-      "finished_at": "2026-11-20T20:31:55Z",
+      "finished_at": "2026-12-05T19:43:29Z",
       "name": "synthesize optimized instructions",
       "output_lines": 3,
-      "started_at": "2026-11-20T20:31:53Z"
+      "started_at": "2026-12-05T19:43:27Z"
     },
     {
       "command": [
         "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent\\.venv\\Scripts\\python.exe",
-        "scripts/audit_context_budget.py",
+        "scripts/pipeline/audit_context_budget.py",
         "--reports-dir",
         "reports"
       ],
-      "elapsed_seconds": 0.328,
+      "elapsed_seconds": 0.266,
       "exit_code": 0,
-      "finished_at": "2026-11-20T20:31:55Z",
+      "finished_at": "2026-12-05T19:43:29Z",
       "name": "audit context budget",
       "output_lines": 2,
-      "started_at": "2026-11-20T20:31:55Z"
+      "started_at": "2026-12-05T19:43:29Z"
     }
   ],
   "strict": false,

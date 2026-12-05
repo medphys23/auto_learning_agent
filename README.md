@@ -4,12 +4,6 @@
 
 The repository is deliberately not a raw mirror of every project. It captures safe, reusable knowledge from local Git checkouts: architecture maps, workflows, verification commands, stack and dependency signals, safety constraints, tests/CI/deployment signals, and concise source summaries. It excludes secrets, credentials, PHI, private datasets, scraped contact exports, SQLite/runtime state, caches, dependencies, binaries, and generated artifacts.
 
-## Windows storage audit
-
-Run `./scripts/audit-windows-storage.ps1` from PowerShell to inventory environments, development caches, and Docker/WSL virtual disks on `C:\`. The command reads the drive and writes `reports/windows-storage-audit.md` plus `reports/windows-storage-inventory.csv`; it does not remove anything. Use `-Root D:\` to audit a different drive. Review the report's hardlink caveat before estimating space that a cleanup would recover.
-
-Run `./scripts/audit-windows-drive.ps1` for a full-drive, metadata-only category audit. It writes `reports/windows-drive-audit.md` and `reports/windows-drive-inventory.csv`, including top folders, large files, and a review shortlist. It does not clean files or change Windows settings.
-
 ## Current Phase
 
 The repo is in the **optimized orchestrator + federated Graphify** phase.
@@ -29,7 +23,7 @@ Run the full local cycle from PowerShell without invoking an agent:
 
 ```powershell
 cd C:\Users\ppyxe\Documents\GitHub\auto_learning_agent
-.\scripts\run-startup.ps1
+.\scripts\pipeline\run-startup.ps1
 ```
 
 Preview only (default): discover → Graphify refresh → harvest → optimized synthesis → readiness report → global publication preview.
@@ -37,13 +31,13 @@ Preview only (default): discover → Graphify refresh → harvest → optimized 
 Apply globals after reviewing reports:
 
 ```powershell
-.\scripts\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite
+.\scripts\pipeline\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite
 ```
 
 Also apply orchestrator retrieval hints to registered repos:
 
 ```powershell
-.\scripts\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite -ApplyRepoHints -ConfirmRepoWrite
+.\scripts\pipeline\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite -ApplyRepoHints -ConfirmRepoWrite
 ```
 
 **Drag-and-drop apply-all:** use [`APPLY-EVERYTHING.cmd`](APPLY-EVERYTHING.cmd) (CMD) or [`APPLY-EVERYTHING.ps1`](APPLY-EVERYTHING.ps1) (PowerShell: type `&` then drop the file). Press Enter, then type `APPLY`. That runs the full cycle, publishes optimized globals, applies repo retrieval hints, and applies Graphify policy files to registered repos. Pass `-Yes` to skip the typed confirmation.
@@ -74,12 +68,14 @@ See also [`docs/GRAPHIFY.md`](docs/GRAPHIFY.md) for Graphify install, query, and
 - `knowledge/catalog.jsonl` is the concise retrieval catalog.
 - `knowledge/pending/` stores full candidate records.
 - `knowledge/schemas/knowledge-record.schema.json` defines required knowledge-record fields.
-- `scripts/` contains stdlib-only tools for discovery, Graphify cycles, harvesting, retrieval, promotion, audit, synthesis, publication preview/apply, and TOML validation.
+- `agents/` holds one TOML source per Codex sub-agent; synthesis copies them into `master/optimized` and `.codex/agents`.
+- `skills/` holds one directory per produced skill (humanize-text, ui-design-engineering, and short optimized skills).
+- `scripts/lib`, `scripts/pipeline`, `scripts/publication`, and `scripts/graphify` hold stdlib tools for shared helpers, startup/harvest/retrieval, synthesis/publication, and Graphify.
 - `graphify-out/` stores local federated graph artifacts (ignored by git).
 - `docs/GRAPHIFY.md` documents the governed Graphify integration.
 - `reports/` receives ignored local Markdown reports.
-- `master/` contains generated Codex/Cursor top-level instruction previews.
-- `backups/global-sync/` stores global publication backups when publication is explicitly applied.
+- `master/` contains generated Codex/Cursor top-level instruction previews (do not hand-edit `master/optimized`).
+- `backups/global-sync/` and `backups/legacy-pre-optimized/` store local publication backups (gitignored).
 
 ## Local Setup
 
@@ -94,22 +90,22 @@ uv pip install --python .\.venv\Scripts\python.exe --link-mode hardlink -r requi
 
 Global publication is guarded and explicit.
 
-1. `scripts/synthesize_top_level_instructions.py --preview` reads current global Codex/Cursor instructions and writes merged previews under `master/`.
-2. `scripts/publish_global_rules.py --preview` produces publication reports without global writes.
-3. `scripts/publish_global_rules.py --apply --confirm-global-write` writes to `C:\Users\ppyxe\.codex` and `C:\Users\ppyxe\.cursor` only after explicit user approval.
+1. `scripts/publication/synthesize_top_level_instructions.py --preview` reads current global Codex/Cursor instructions and writes merged previews under `master/`.
+2. `scripts/publication/publish_global_rules.py --preview` produces publication reports without global writes.
+3. `scripts/publication/publish_global_rules.py --apply --confirm-global-write` writes to `C:\Users\ppyxe\.codex` and `C:\Users\ppyxe\.cursor` only after explicit user approval.
 4. Every apply creates backups under `backups/global-sync/<timestamp>/`, writes rollback notes, and verifies source/target hashes.
 
-This README/knowledge expansion work does not require another global publication. Publish again only when a new global instruction change is intentionally approved. After Graphify or routing changes, rerun `.\scripts\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite`.
+This README/knowledge expansion work does not require another global publication. Publish again only when a new global instruction change is intentionally approved. After Graphify or routing changes, rerun `.\scripts\pipeline\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite`.
 
 ## Federated Graphify Layer
 
 Graphify provides a local architectural index (code by default; opted-in semantic docs). It is not source of truth. See [`docs/GRAPHIFY.md`](docs/GRAPHIFY.md).
 
-1. One-time bootstrap for registered repos: `scripts\propagate_graphify_integration.py --apply --confirm-repo-write`
-2. Refresh all repository graphs and merge federated output: `scripts\run_graphify_cycle.py` (add `--semantic`, `--wiki`, or `--force` as needed)
-3. Query federated scope by default: `scripts\query_graph.py query "<question>"` (use `path ... --directed` for call direction; `scripts\run_graphify_mcp.py` for MCP stdio)
-4. Query this repo only: `scripts\query_graph.py query "<question>" --scope local`
-5. Query one registered repo: `scripts\query_graph.py explain "<symbol>" --repo orsi`
+1. One-time bootstrap for registered repos: `scripts\graphify\propagate_graphify_integration.py --apply --confirm-repo-write`
+2. Refresh all repository graphs and merge federated output: `scripts\graphify\run_graphify_cycle.py` (add `--semantic`, `--wiki`, or `--force` as needed)
+3. Query federated scope by default: `scripts\graphify\query_graph.py query "<question>"` (use `path ... --directed` for call direction; `scripts\graphify\run_graphify_mcp.py` for MCP stdio)
+4. Query this repo only: `scripts\graphify\query_graph.py query "<question>" --scope local`
+5. Query one registered repo: `scripts\graphify\query_graph.py explain "<symbol>" --repo orsi`
 
 Graph outputs stay under ignored `graphify-out/` directories. Dirty repositories may still contribute graphs for navigation, but dirty state remains ineligible for knowledge promotion.
 
@@ -122,25 +118,25 @@ The startup pipeline runs the local orchestrator workflow with `tqdm` progress, 
 **Recommended entrypoint:**
 
 ```powershell
-.\scripts\run-startup.ps1
+.\scripts\pipeline\run-startup.ps1
 ```
 
 Legacy full pipeline (includes unit tests and broader audits):
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_orchestrator_pipeline.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\pipeline\run_orchestrator_pipeline.py --preview --profile optimized
 ```
 
 Official global apply mode:
 
 ```powershell
-.\scripts\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite
+.\scripts\pipeline\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite
 ```
 
 Or via the legacy pipeline:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_orchestrator_pipeline.py --apply-global --confirm-global-write --profile optimized
+.\.venv\Scripts\python.exe scripts\pipeline\run_orchestrator_pipeline.py --apply-global --confirm-global-write --profile optimized
 ```
 
 Pipeline outputs:
@@ -161,7 +157,7 @@ Terminal colors:
 
 ## Repository Registry And Clean Gate
 
-The registry is local-first. `scripts/discover_repositories.py` scans `C:\Users\ppyxe\Documents\GitHub`, reports branch/remote/dirty state/markers, and can update `config/repositories.toml`.
+The registry is local-first. `scripts/pipeline/discover_repositories.py` scans `C:\Users\ppyxe\Documents\GitHub`, reports branch/remote/dirty state/markers, and can update `config/repositories.toml`.
 
 Harvesting uses local clones as source of truth:
 
@@ -176,14 +172,14 @@ Graphify graphs may be built for dirty or risk-tagged repositories to support ar
 
 The intended lifecycle is:
 
-1. Discover repositories with `scripts/discover_repositories.py`.
-2. Refresh Graphify graphs with `scripts/run_graphify_cycle.py` (included in startup).
-3. Harvest clean repositories with `scripts/harvest_repositories.py`.
+1. Discover repositories with `scripts/pipeline/discover_repositories.py`.
+2. Refresh Graphify graphs with `scripts/graphify/run_graphify_cycle.py` (included in startup).
+3. Harvest clean repositories with `scripts/pipeline/harvest_repositories.py`.
 3. Store full records under `knowledge/pending/`.
 4. Store concise retrieval metadata in `knowledge/catalog.jsonl`.
-5. Query the catalog first with `scripts/retrieve_knowledge.py`.
+5. Query the catalog first with `scripts/pipeline/retrieve_knowledge.py`.
 6. Open only the minimum relevant full records.
-7. Validate and optionally promote low-risk records with `scripts/promote_knowledge.py`.
+7. Validate and optionally promote low-risk records with `scripts/pipeline/promote_knowledge.py`.
 8. Keep global/canonical/security/config records blocked until explicit approval metadata exists.
 
 Candidate records include provenance, source commit/fingerprint, source paths, applicability, incompatible conditions, verification, rollback, confidence, and reuse counters.
@@ -250,13 +246,13 @@ If a repo is listed as `blocked_dirty_worktree`, the orchestrator knows the repo
 Run from the repository root:
 
 ```powershell
-.\scripts\run-startup.ps1
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py
-.\.venv\Scripts\python.exe scripts\query_graph.py query "Which repositories share authentication components?"
-.\.venv\Scripts\python.exe scripts\discover_repositories.py
-.\.venv\Scripts\python.exe scripts\harvest_repositories.py
-.\.venv\Scripts\python.exe scripts\retrieve_knowledge.py --query orsi --status candidate
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized
+.\scripts\pipeline\run-startup.ps1
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "Which repositories share authentication components?"
+.\.venv\Scripts\python.exe scripts\pipeline\discover_repositories.py
+.\.venv\Scripts\python.exe scripts\pipeline\harvest_repositories.py
+.\.venv\Scripts\python.exe scripts\pipeline\retrieve_knowledge.py --query orsi --status candidate
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized
 ```
 
 Use `--apply` on promotion or global publication only when the requested state change is intentional and allowed by policy.
@@ -267,19 +263,19 @@ Run from the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
-.\scripts\run-startup.ps1
-.\.venv\Scripts\python.exe scripts\validate_codex_config.py
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py
-.\.venv\Scripts\python.exe scripts\query_graph.py query "How does harvesting use graphs?" --scope local
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized
+.\scripts\pipeline\run-startup.ps1
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_config.py
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "How does harvesting use graphs?" --scope local
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized
 git status --short --ignored
 ```
 
 ## Troubleshooting And Rollback
 
 - If a repo is blocked, inspect `git status --short` in that repo. Clean or intentionally preserve the work before harvesting.
-- If a catalog entry points to a missing file, rerun `scripts/harvest_repositories.py` after confirming the source repo is clean.
-- If TOML validation fails, run `scripts/validate_codex_config.py` and fix syntax or missing local agent config references before publication.
+- If a catalog entry points to a missing file, rerun `scripts/pipeline/harvest_repositories.py` after confirming the source repo is clean.
+- If TOML validation fails, run `scripts/pipeline/validate_codex_config.py` and fix syntax or missing local agent config references before publication.
 - If GPT-5.6 Terra fails in terminal with “requires a newer version of Codex”, upgrade the Codex app/CLI or publish with `-SkipRuntimeSmoke` until smoke passes.
 - If global publication must be rolled back, use `reports/global-publication-rollback.md` and copy files from the listed `backups/global-sync/<timestamp>/` folder back to the matching global paths.
 - If a record looks too broad, leave it as `candidate` and narrow applicability before promotion.

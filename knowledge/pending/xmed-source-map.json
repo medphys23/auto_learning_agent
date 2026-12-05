@@ -24,7 +24,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "07fd386afff3d5062dc67e6afbb958e5f7515dda",
+    "source_commit": "a6970fa561ff83c2157e8fe2a0e0eda6ec19dd88",
     "source_paths": [
       ".cursor/rules/graphify.mdc",
       ".cursor/rules/repo-core.mdc",
@@ -39,9 +39,9 @@
       "legacy/README.md",
       "legacy/reference/python/requirements.txt",
       "requirements.txt",
-      "tests/integration/test_authorization.py",
-      "tests/integration/test_clinical_authorization.py",
-      "tests/integration/test_database.py"
+      "tests/integration/test_anesthesia_decisions.py",
+      "tests/integration/test_appointment_encounter.py",
+      "tests/integration/test_authorization.py"
     ],
     "source_repository": "C:\\Users\\ppyxe\\Documents\\GitHub\\XMED",
     "task_or_issue": "local-github-repository-analysis",
@@ -55,7 +55,7 @@
     "Do not treat generated, data, cache, dependency, or secret paths as harvested knowledge."
   ],
   "provenance": {
-    "created_at": "2026-11-11T13:13:10Z",
+    "created_at": "2026-12-02T08:41:10Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       ".cursor/rules/graphify.mdc",
@@ -71,12 +71,12 @@
       "legacy/README.md",
       "legacy/reference/python/requirements.txt",
       "requirements.txt",
-      "tests/integration/test_authorization.py",
-      "tests/integration/test_clinical_authorization.py",
-      "tests/integration/test_database.py"
+      "tests/integration/test_anesthesia_decisions.py",
+      "tests/integration/test_appointment_encounter.py",
+      "tests/integration/test_authorization.py"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-11T13:13:10Z"
+    "updated_at": "2026-12-02T08:41:10Z"
   },
   "reuse": {
     "failed_reuse_count": 0,
@@ -93,20 +93,20 @@
       {
         "area": "tests",
         "examples": [
+          "tests/integration/test_anesthesia_decisions.py",
+          "tests/integration/test_appointment_encounter.py",
           "tests/integration/test_authorization.py",
           "tests/integration/test_clinical_authorization.py",
+          "tests/integration/test_clinical_tasks.py",
+          "tests/integration/test_consultation.py",
           "tests/integration/test_database.py",
-          "tests/integration/test_doid_import.py",
-          "tests/integration/test_m32_controls.py",
-          "tests/integration/test_outpatient_authorization.py",
-          "tests/integration/test_terminology_foundation.py",
-          "tests/README.md"
+          "tests/integration/test_diagnostic_fulfillment.py"
         ],
-        "file_count": 13,
+        "file_count": 32,
         "graph_node_count": 0,
         "suffixes": {
           ".md": 1,
-          ".py": 12
+          ".py": 31
         }
       },
       {
@@ -200,7 +200,7 @@
     "graph_index_used": false,
     "graph_node_count": 0,
     "graph_source_file_count": 0,
-    "harvestable_text_file_count": 27
+    "harvestable_text_file_count": 46
   },
   "status": "candidate",
   "summary": "Safe source map for XMED: 8 harvestable areas, led by tests, ., .cursor, apps, legacy, .github, db, deployment.",

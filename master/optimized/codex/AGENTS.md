@@ -15,7 +15,7 @@
 ## Deliverable Prose Humanization (`humanize-text`)
 - Before finalizing human-facing deliverable prose (>100 words) — Markdown reports/manuscripts, Word/PowerPoint COM text, PDF guides, READMEs, or PR descriptions — apply `$humanize-text` (`~/.codex/skills/humanize-text/SKILL.md`) in the matching profile (`academic`, `clinical-protocol`, `grant-proposal`, `technical-docs`, `general`, or `commit`).
 - Strip staging (`not X, but Y`, dramatic closers), Tier 1A AI vocabulary, leaked citation/UTM tokens, zero-width Unicode, and academic slop while preserving every number, unit, denominator, CI, p-value, cite key, calibrated hedge, code span, and table.
-- Verify prose files (and `--compare <before>` on evidence-backed drafts) using `templates/skills/humanize-text/scripts/audit_prose.py` (published at `~/.codex/skills/humanize-text/scripts/audit_prose.py`).
+- Verify prose files (and `--compare <before>` on evidence-backed drafts) using `skills/humanize-text/scripts/audit_prose.py` (published at `~/.codex/skills/humanize-text/scripts/audit_prose.py`).
 
 ## Xenophon (research evidence to manuscript)
 - For substantial research reviews, evidence syntheses, or manuscript chains, prefer `$xenophon` (`$research-evidence-to-manuscript` compatible).
@@ -51,7 +51,7 @@
 
 ## Graphify architectural index
 
-Use the governed federated Graphify graph first for repository orientation, architecture discovery, relationship tracing, symbol discovery, and locating likely implementation files. Use `scripts/query_graph.py` with federated scope by default and select local or repository scope when needed; add `--directed` on path traces when call direction matters. Verify against actual source and direct search for exact behavior, configuration, contracts, security, migrations, tests, assertions, error handling, and edits. Graphify is an index, not source of truth.
+Use the governed federated Graphify graph first for repository orientation, architecture discovery, relationship tracing, symbol discovery, and locating likely implementation files. Use `scripts/graphify/query_graph.py` with federated scope by default and select local or repository scope when needed; add `--directed` on path traces when call direction matters. Verify against actual source and direct search for exact behavior, configuration, contracts, security, migrations, tests, assertions, error handling, and edits. Graphify is an index, not source of truth.
 
 Keep source and federated graphs local. Exclude secrets, credentials, private data, databases, caches, and build outputs with `.graphifyignore`. Approved governed surface: code graphs, direction-aware path/explain, wiki exports under `graphify-out/`, MCP stdio serving of local graphs, and semantic-document extraction only for repositories opted in via the orchestrator registry. Do not use remote/URL, media, cloud, global-graph, or live-database extraction without repository-specific approval. Dirty graphs may guide navigation but cannot justify knowledge promotion.
 

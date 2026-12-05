@@ -12,15 +12,14 @@ from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "scripts"
-sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(ROOT))
 
-from console_style import phase_done, style_child_line  # noqa: E402
-from audit_context_budget import audit_context_budget  # noqa: E402
-from audit_dependency_catalog import audit_dependency_catalog, parse_requirement_line, safe_manifest_paths  # noqa: E402
-from discover_repositories import discover_repositories, merge_registry, write_registry  # noqa: E402
-from harvest_repositories import harvest_repositories, manifest_signals, source_map_summary  # noqa: E402
-from orchestrator_common import (  # noqa: E402
+from scripts.lib.console_style import phase_done, style_child_line  # noqa: E402
+from scripts.pipeline.audit_context_budget import audit_context_budget  # noqa: E402
+from scripts.pipeline.audit_dependency_catalog import audit_dependency_catalog, parse_requirement_line, safe_manifest_paths  # noqa: E402
+from scripts.pipeline.discover_repositories import discover_repositories, merge_registry, write_registry  # noqa: E402
+from scripts.pipeline.harvest_repositories import harvest_repositories, manifest_signals, source_map_summary  # noqa: E402
+from scripts.lib.orchestrator_common import (  # noqa: E402
     extract_code_block_commands,
     extract_markdown_section,
     extract_markdown_sections,
@@ -32,15 +31,15 @@ from orchestrator_common import (  # noqa: E402
     should_harvest_text_file,
     validate_knowledge_record,
 )
-from publish_global_rules import agent_only_targets, publish_global_rules, validate_agent_only_sources  # noqa: E402
-from propagate_orchestrator_retrieval_hints import propagate_hints  # noqa: E402
-from propagate_graphify_integration import policy_block, propagate_graphify, replace_or_append  # noqa: E402
-from query_graph import build_query_command, resolve_graph  # noqa: E402
-from retrieve_knowledge_for_repo import retrieve_for_repo  # noqa: E402
-from run_optimized_cutover import build_cycle_command  # noqa: E402
-from run_optimized_knowledge_cycle import build_steps as build_optimized_cycle_steps  # noqa: E402
-from run_orchestrator_pipeline import build_steps, parse_discovery_lines, parse_harvest_lines  # noqa: E402
-from run_graphify_cycle import (  # noqa: E402
+from scripts.publication.publish_global_rules import agent_only_targets, publish_global_rules, validate_agent_only_sources  # noqa: E402
+from scripts.publication.propagate_orchestrator_retrieval_hints import propagate_hints  # noqa: E402
+from scripts.graphify.propagate_graphify_integration import policy_block, propagate_graphify, replace_or_append  # noqa: E402
+from scripts.graphify.query_graph import build_query_command, resolve_graph  # noqa: E402
+from scripts.pipeline.retrieve_knowledge_for_repo import retrieve_for_repo  # noqa: E402
+from scripts.pipeline.run_optimized_cutover import build_cycle_command  # noqa: E402
+from scripts.pipeline.run_optimized_knowledge_cycle import build_steps as build_optimized_cycle_steps  # noqa: E402
+from scripts.pipeline.run_orchestrator_pipeline import build_steps, parse_discovery_lines, parse_harvest_lines  # noqa: E402
+from scripts.graphify.run_graphify_cycle import (  # noqa: E402
     build_extract_command,
     build_fingerprint,
     cycle_enabled,
@@ -57,8 +56,8 @@ from run_graphify_cycle import (  # noqa: E402
     structural_graph_sha256,
     write_empty_repository_graph,
 )
-from synthesize_top_level_instructions import merge_codex_config, synthesize  # noqa: E402
-from validate_codex_routing import select_specialist_roles, validate_routing_event  # noqa: E402
+from scripts.publication.synthesize_top_level_instructions import merge_codex_config, synthesize  # noqa: E402
+from scripts.pipeline.validate_codex_routing import select_specialist_roles, validate_routing_event  # noqa: E402
 
 
 class OrchestratorMvpTests(unittest.TestCase):
@@ -500,7 +499,7 @@ class OrchestratorMvpTests(unittest.TestCase):
                         onerror(FileNotFoundError(3, "The system cannot find the path specified", str(repo / "imaging")))
                     yield dirpath, dirnames, filenames
 
-            with mock.patch("audit_dependency_catalog.os.walk", walking):
+            with mock.patch("scripts.pipeline.audit_dependency_catalog.os.walk", walking):
                 found = [path.name for path in safe_manifest_paths(repo)]
 
             self.assertEqual(found, ["requirements.txt"])
@@ -508,7 +507,7 @@ class OrchestratorMvpTests(unittest.TestCase):
     def test_child_log_levels_and_rich_progress_counts(self) -> None:
         import io
 
-        import operator_progress
+        from scripts.lib import operator_progress
         from rich.console import Console
 
         plain, level = style_child_line("discover repositories", "ORSI: branch=main dirty=2 scope=research")
@@ -1301,7 +1300,7 @@ class OrchestratorMvpTests(unittest.TestCase):
             skip_dependency_audit=True,
             verbose=True,
         )
-        self.assertEqual(command[:3], ["python", "scripts/run_optimized_knowledge_cycle.py", "--strict"])
+        self.assertEqual(command[:3], ["python", "scripts/pipeline/run_optimized_knowledge_cycle.py", "--strict"])
         self.assertIn("--continue-on-dirty", command)
         self.assertIn("--skip-dependency-audit", command)
         self.assertIn("--verbose", command)

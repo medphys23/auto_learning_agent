@@ -38,6 +38,7 @@ Route work through **modes** in one session: **Explorer → Planner → Implemen
 | Read-only | **Explorer** | Implementer |
 | One obvious line/typo | **Implementer** | Planner |
 | Vague symptom | **Explorer** | Planner until entry points known |
+| Substantial research review / evidence synthesis / manuscript evidence chain | **Xenophon** (prefer explicit `$xenophon`; `research-evidence-to-manuscript` remains compatible) | Overlapping full-question agents; Graphify for literature |
 | Multi-file change | **Planner** → **Implementer** | — |
 | Schema/migration | **Planner** + **Migrator** | Implementer-only refactors |
 | User pasted a plan | **Reviewer** pass → **Implementer** | Full Planner unless plan omits verification |

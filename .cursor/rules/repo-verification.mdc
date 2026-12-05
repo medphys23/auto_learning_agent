@@ -9,25 +9,25 @@ Run from the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe scripts\validate_codex_config.py
-.\.venv\Scripts\python.exe scripts\audit_global_instructions.py
-.\.venv\Scripts\python.exe scripts\audit_context_budget.py
-.\.venv\Scripts\python.exe scripts\discover_repositories.py
-.\.venv\Scripts\python.exe scripts\harvest_repositories.py
-.\.venv\Scripts\python.exe scripts\audit_dependency_catalog.py
-.\.venv\Scripts\python.exe scripts\retrieve_knowledge.py --query orsi --status candidate
-.\.venv\Scripts\python.exe scripts\retrieve_knowledge_for_repo.py --cwd .
-.\.venv\Scripts\python.exe scripts\synthesize_top_level_instructions.py --preview --profile legacy
-.\.venv\Scripts\python.exe scripts\synthesize_top_level_instructions.py --preview --profile optimized
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile legacy
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized
-.\.venv\Scripts\python.exe scripts\propagate_orchestrator_retrieval_hints.py
-.\.venv\Scripts\python.exe scripts\propagate_graphify_integration.py
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py
-.\.venv\Scripts\python.exe scripts\query_graph.py query "How does repository knowledge propagation work?"
-.\.venv\Scripts\python.exe scripts\run_optimized_knowledge_cycle.py --strict
-.\.venv\Scripts\python.exe scripts\run_optimized_cutover.py --allow-dirty
-.\.venv\Scripts\python.exe scripts\run_orchestrator_pipeline.py --preview --profile legacy
-.\.venv\Scripts\python.exe scripts\run_orchestrator_pipeline.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_config.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_global_instructions.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_context_budget.py
+.\.venv\Scripts\python.exe scripts\pipeline\discover_repositories.py
+.\.venv\Scripts\python.exe scripts\pipeline\harvest_repositories.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_dependency_catalog.py
+.\.venv\Scripts\python.exe scripts\pipeline\retrieve_knowledge.py --query orsi --status candidate
+.\.venv\Scripts\python.exe scripts\pipeline\retrieve_knowledge_for_repo.py --cwd .
+.\.venv\Scripts\python.exe scripts\publication\synthesize_top_level_instructions.py --preview --profile legacy
+.\.venv\Scripts\python.exe scripts\publication\synthesize_top_level_instructions.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile legacy
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\publication\propagate_orchestrator_retrieval_hints.py
+.\.venv\Scripts\python.exe scripts\graphify\propagate_graphify_integration.py
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "How does repository knowledge propagation work?"
+.\.venv\Scripts\python.exe scripts\pipeline\run_optimized_knowledge_cycle.py --strict
+.\.venv\Scripts\python.exe scripts\pipeline\run_optimized_cutover.py --allow-dirty
+.\.venv\Scripts\python.exe scripts\pipeline\run_orchestrator_pipeline.py --preview --profile legacy
+.\.venv\Scripts\python.exe scripts\pipeline\run_orchestrator_pipeline.py --preview --profile optimized
 git status --short --ignored
 ```

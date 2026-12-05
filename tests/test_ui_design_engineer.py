@@ -10,11 +10,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
-from orchestrator_common import approved_file_path, sha256_file
-from publish_global_rules import package_file_plan, publish_global_rules, stage_publication_file
-from synthesize_top_level_instructions import (
+from scripts.lib.orchestrator_common import approved_file_path, sha256_file
+from scripts.publication.publish_global_rules import package_file_plan, publish_global_rules, stage_publication_file
+from scripts.publication.synthesize_top_level_instructions import (
     AGENT_FILES,
     AGENT_REGISTRATIONS,
     UI_AGENT,
@@ -60,7 +60,7 @@ class UIDesignEngineerTests(unittest.TestCase):
         self.assertTrue({"sandbox_mode", "approval_policy", "model", "model_provider"}.isdisjoint(agent))
         self.assertEqual(list(AGENT_FILES.values()).count(AGENT_FILES[f"{UI_AGENT}.toml"]), 1)
 
-        source = ROOT / ".agents" / "skills" / UI_SKILL
+        source = ROOT / "skills" / UI_SKILL
         self.assertEqual({path.relative_to(source).as_posix() for path in source.rglob("*") if path.is_file()},
                          set(UI_SKILL_FILES))
         entry = (source / "SKILL.md").read_text(encoding="utf-8")
@@ -137,6 +137,21 @@ class UIDesignEngineerTests(unittest.TestCase):
         self.assertEqual(second["applied"], [])
         self.assertIsNone(second["backup_root"])
 
+    def test_managed_agent_body_updates_replace_existing_global_copy(self) -> None:
+        self.publish(apply=True, confirm_global_write=True)
+        stale = AGENT_FILES[f"{UI_AGENT}.toml"].replace(
+            "skills/ui-design-engineering/SKILL.md",
+            ".agents/skills/ui-design-engineering/SKILL.md",
+        )
+        self.agent.write_text(stale, encoding="utf-8")
+        preview = self.publish()
+        agent_item = next(item for item in preview["plan"] if item["label"] == f"codex/agents/{UI_AGENT}.toml")
+        self.assertNotEqual(agent_item["source_hash"], agent_item["target_hash"])
+        outcome = self.publish(apply=True, confirm_global_write=True)
+        self.assertEqual(self.agent.read_text(encoding="utf-8"), AGENT_FILES[f"{UI_AGENT}.toml"])
+        self.assertTrue(any(item["label"] == f"codex/agents/{UI_AGENT}.toml" for item in outcome["applied"]))
+        self.assertIsNotNone(outcome["backup_root"])
+
     def test_collisions_and_unsafe_paths_fail_before_writes(self) -> None:
         for relative in ("../escape.md", "references/../../escape.md", "C:/escape.md", "references\\escape.md"):
             with self.subTest(relative=relative), self.assertRaisesRegex(RuntimeError, "Unsafe"):
@@ -144,23 +159,27 @@ class UIDesignEngineerTests(unittest.TestCase):
         target = self.skill / "references" / "design-brief.md"
         target.parent.mkdir(parents=True)
         target.write_text("User-owned file", encoding="utf-8")
-        with self.assertRaisesRegex(RuntimeError, "Refusing to overwrite"):
-            self.publish()
+        preview = self.publish()
+        skill_item = next(
+            item for item in preview["plan"] if item["label"].endswith("references/design-brief.md")
+        )
+        self.assertNotEqual(skill_item["source_hash"], skill_item["target_hash"])
         self.assertEqual(target.read_text(encoding="utf-8"), "User-owned file")
         self.assertFalse(self.agent.exists())
         self.assertEqual(self.config.read_bytes(), self.before)
+        outcome = self.publish(apply=True, confirm_global_write=True)
+        self.assertNotEqual(target.read_text(encoding="utf-8"), "User-owned file")
+        self.assertTrue(any(item["label"].endswith("references/design-brief.md") for item in outcome["applied"]))
 
-        self.agent.parent.mkdir()
         duplicate = self.agent.with_name("user-role.toml")
         duplicate.write_text(f'name = "{UI_AGENT}"', encoding="utf-8")
-        target.unlink()
         with self.assertRaisesRegex(RuntimeError, "Duplicate UI Design Engineer"):
             self.publish()
         with self.assertRaisesRegex(RuntimeError, "path collision"):
             package_file_plan([(self.config, target, "first"), (self.config, target, "duplicate")])
         with self.assertRaisesRegex(RuntimeError, "appeared after preview"):
             stage_publication_file(self.config, b"Replacement", replace=False)
-        self.assertEqual(self.config.read_bytes(), self.before)
+        self.assertTrue(self.config.read_bytes().startswith(self.before))
 
     def test_linked_target_is_rejected(self) -> None:
         outside = self.base / "outside.md"

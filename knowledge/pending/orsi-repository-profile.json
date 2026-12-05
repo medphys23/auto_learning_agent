@@ -40,7 +40,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "a6fa3a1dd1bd54a839e39de754261fef6faae6c7",
+    "source_commit": "c138270a82be86733a54e53bced52380214ef4a4",
     "source_paths": [
       "AGENTS.md"
     ],
@@ -57,17 +57,17 @@
     "Use the stack section in AGENTS.md to route verification and dependency handling."
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:31:26Z",
+    "created_at": "2026-12-05T19:43:00Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       "AGENTS.md"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:31:26Z"
+    "updated_at": "2026-12-05T19:43:00Z"
   },
   "repository_metadata": {
     "branch": "main",
-    "file_count": 691,
+    "file_count": 735,
     "harvestable_text_file_count": 95,
     "purpose_excerpt": "ORSI **metric-based robotic surgery training materials**: proficiency-based progression (PBP) metrics, Delphi-ready DOCX masters, and PowerPoint review decks for cholecystectomy, low anterior resection, and right hemicolectomy. The repo als",
     "remote": "https://github.com/medphys23/ORSI.git",

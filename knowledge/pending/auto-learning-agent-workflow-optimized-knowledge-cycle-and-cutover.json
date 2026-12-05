@@ -30,7 +30,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "567523b8b47506c8dc11b6beda0a5f49cdd269f0",
+    "source_commit": "4f84475403b6c8056238cf4d18f200eb3912884b",
     "source_paths": [
       "skills.md"
     ],
@@ -46,24 +46,24 @@
     "- Clean registered repositories before strict readiness runs; dirty repositories are listed as blockers.",
     "- Global publication still requires explicit `--apply --confirm-global-write`.",
     "- Cross-repo hint writes require both `--apply --confirm-repo-write` and `allow_other_repository_writes = true`.",
-    "1. Run `scripts\\run_optimized_knowledge_cycle.py` to refresh discovery, harvest, optimized synthesis, context budget, and readiness reports.",
+    "1. Run `scripts\\pipeline\\run_optimized_knowledge_cycle.py` to refresh discovery, harvest, optimized synthesis, context budget, and readiness reports.",
     "2. Review `reports\\optimized-cutover-readiness.md`; treat `NO-GO` as a blocker for global cutover.",
-    "3. Preview optimized publication with `scripts\\publish_global_rules.py --preview --profile optimized`.",
-    "4. Use `scripts\\retrieve_knowledge_for_repo.py --cwd <repo>` from registered repositories when optimized instructions point to the central catalog.",
-    "5. Preview repo hint propagation with `scripts\\propagate_orchestrator_retrieval_hints.py`; do not apply without explicit approval.",
-    "6. For approved global cutover, run `scripts\\publish_global_rules.py --apply --confirm-global-write --profile optimized`; verify backups under `backups\\global-sync\\` and `backups\\legacy-pre-optimized\\`.",
-    "7. For the single-command path, run `scripts\\run_optimized_cutover.py`; add `--allow-dirty` to bypass only dirty-repo blockers, and add `--apply --confirm-global-write` only when global publication and registered repo hint propagation are e",
+    "3. Preview optimized publication with `scripts\\publication\\publish_global_rules.py --preview --profile optimized`.",
+    "4. Use `scripts\\pipeline\\retrieve_knowledge_for_repo.py --cwd <repo>` from registered repositories when optimized instructions point to the central catalog.",
+    "5. Preview repo hint propagation with `scripts\\publication\\propagate_orchestrator_retrieval_hints.py`; do not apply without explicit approval.",
+    "6. For approved global cutover, run `scripts\\publication\\publish_global_rules.py --apply --confirm-global-write --profile optimized`; verify backups under `backups\\global-sync\\` and `backups\\legacy-pre-optimized\\`.",
+    "7. For the single-command path, run `scripts\\pipeline\\run_optimized_cutover.py`; add `--allow-dirty` to bypass only dirty-repo blockers, and add `--apply --confirm-global-write` only when global publication and registered repo hint propagat",
     "- 2026-07-09: Added manual optimized harvest/readiness cycle, config-gated optimized publication, slim skills index, repo-scoped retrieval CLI, and preview-first repository hint propagation.",
     "- 2026-07-09: Added `run_optimized_cutover.py` and PowerShell wrapper for one-command harvest, readiness, preview, optional confirmed global publication, and registered repo hint propagation."
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:27:54Z",
+    "created_at": "2026-12-05T19:39:16Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       "skills.md"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:27:54Z"
+    "updated_at": "2026-12-05T19:39:16Z"
   },
   "reuse": {
     "failed_reuse_count": 0,

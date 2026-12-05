@@ -5,17 +5,16 @@ __pycache__/
 .cache/
 tmp/
 logs/
-Optimize Token Usage.pdf
 backups/global-sync/
+backups/legacy-pre-optimized/
 reports/*.md
 reports/ui-design-engineer/
-reports/windows-storage-inventory.csv
-reports/windows-drive-inventory.csv
 reports/dependency-catalog-audit.json
 reports/context-budget-baseline.json
 reports/optimized-config-merge-preview.json
 reports/optimized-cutover-plan.json
 reports/repository-compatibility-matrix.json
 reports/graphify-cycle-summary.json
+reports/lockfile-upgrade.md
 *.log
 graphify-out/

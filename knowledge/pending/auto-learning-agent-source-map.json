@@ -30,7 +30,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "567523b8b47506c8dc11b6beda0a5f49cdd269f0",
+    "source_commit": "4f84475403b6c8056238cf4d18f200eb3912884b",
     "source_paths": [
       ".codex/agents/knowledge-synthesizer.toml",
       ".codex/agents/quality_release_reviewer.toml",
@@ -41,9 +41,6 @@
       "AGENTS.md",
       "APPLY-EVERYTHING.ps1",
       "README.md",
-      "backups/legacy-pre-optimized/20260709T115514Z/active/codex/AGENTS.md",
-      "backups/legacy-pre-optimized/20260709T115514Z/active/codex/skills.md",
-      "backups/legacy-pre-optimized/20260709T115514Z/master/codex/AGENTS.md",
       "config/context-optimization.toml",
       "config/promotion-policy.toml",
       "config/repositories.toml",
@@ -51,9 +48,9 @@
       "master/codex/AGENTS.md",
       "master/codex/skills.md",
       "master/optimized/codex/AGENTS.md",
-      "scripts/apply-everything.ps1",
-      "scripts/audit-windows-drive.ps1",
-      "scripts/audit-windows-storage.ps1",
+      "scripts/graphify/__init__.py",
+      "scripts/graphify/propagate_graphify_integration.py",
+      "scripts/graphify/query_graph.py",
       "tests/fixtures/ui_design_browser_smoke.py",
       "tests/test_audit_prose.py",
       "tests/test_orchestrator_mvp.py"
@@ -70,7 +67,7 @@
     "Do not treat generated, data, cache, dependency, or secret paths as harvested knowledge."
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:27:53Z",
+    "created_at": "2026-12-05T19:39:15Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       ".codex/agents/knowledge-synthesizer.toml",
@@ -82,9 +79,6 @@
       "AGENTS.md",
       "APPLY-EVERYTHING.ps1",
       "README.md",
-      "backups/legacy-pre-optimized/20260709T115514Z/active/codex/AGENTS.md",
-      "backups/legacy-pre-optimized/20260709T115514Z/active/codex/skills.md",
-      "backups/legacy-pre-optimized/20260709T115514Z/master/codex/AGENTS.md",
       "config/context-optimization.toml",
       "config/promotion-policy.toml",
       "config/repositories.toml",
@@ -92,15 +86,15 @@
       "master/codex/AGENTS.md",
       "master/codex/skills.md",
       "master/optimized/codex/AGENTS.md",
-      "scripts/apply-everything.ps1",
-      "scripts/audit-windows-drive.ps1",
-      "scripts/audit-windows-storage.ps1",
+      "scripts/graphify/__init__.py",
+      "scripts/graphify/propagate_graphify_integration.py",
+      "scripts/graphify/query_graph.py",
       "tests/fixtures/ui_design_browser_smoke.py",
       "tests/test_audit_prose.py",
       "tests/test_orchestrator_mvp.py"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:27:53Z"
+    "updated_at": "2026-12-05T19:39:15Z"
   },
   "reuse": {
     "failed_reuse_count": 0,
@@ -117,20 +111,20 @@
       {
         "area": "scripts",
         "examples": [
-          "scripts/apply-everything.ps1",
-          "scripts/audit-windows-drive.ps1",
-          "scripts/audit-windows-storage.ps1",
-          "scripts/audit_context_budget.py",
-          "scripts/audit_dependency_catalog.py",
-          "scripts/audit_global_instructions.py",
-          "scripts/audit_windows_drive.py",
-          "scripts/audit_windows_storage.py"
+          "scripts/graphify/__init__.py",
+          "scripts/graphify/propagate_graphify_integration.py",
+          "scripts/graphify/query_graph.py",
+          "scripts/graphify/run_graphify_cycle.py",
+          "scripts/graphify/run_graphify_mcp.py",
+          "scripts/lib/__init__.py",
+          "scripts/lib/bootstrap.py",
+          "scripts/lib/console_style.py"
         ],
-        "file_count": 35,
-        "graph_node_count": 386,
+        "file_count": 37,
+        "graph_node_count": 397,
         "suffixes": {
-          ".ps1": 8,
-          ".py": 27
+          ".ps1": 6,
+          ".py": 31
         }
       },
       {
@@ -139,14 +133,12 @@
           "tests/fixtures/ui_design_browser_smoke.py",
           "tests/test_audit_prose.py",
           "tests/test_orchestrator_mvp.py",
-          "tests/test_ui_design_engineer.py",
-          "tests/test_windows_drive_audit.py",
-          "tests/test_windows_storage_audit.py"
+          "tests/test_ui_design_engineer.py"
         ],
-        "file_count": 6,
-        "graph_node_count": 96,
+        "file_count": 4,
+        "graph_node_count": 88,
         "suffixes": {
-          ".py": 6
+          ".py": 4
         }
       },
       {
@@ -164,24 +156,6 @@
           ".md": 3,
           ".ps1": 1,
           ".txt": 1
-        }
-      },
-      {
-        "area": "backups",
-        "examples": [
-          "backups/legacy-pre-optimized/20260709T115514Z/active/codex/AGENTS.md",
-          "backups/legacy-pre-optimized/20260709T115514Z/active/codex/skills.md",
-          "backups/legacy-pre-optimized/20260709T115514Z/master/codex/AGENTS.md",
-          "backups/legacy-pre-optimized/20260709T115514Z/master/codex/skills.md",
-          "backups/legacy-pre-optimized/20260709T120209Z/active/codex/AGENTS.md",
-          "backups/legacy-pre-optimized/20260709T120209Z/active/codex/skills.md",
-          "backups/legacy-pre-optimized/20260709T120209Z/master/codex/AGENTS.md",
-          "backups/legacy-pre-optimized/20260709T120209Z/master/codex/skills.md"
-        ],
-        "file_count": 56,
-        "graph_node_count": 0,
-        "suffixes": {
-          ".md": 56
         }
       },
       {
@@ -257,12 +231,12 @@
       }
     ],
     "graph_index_used": true,
-    "graph_node_count": 739,
-    "graph_source_file_count": 46,
-    "harvestable_text_file_count": 133
+    "graph_node_count": 795,
+    "graph_source_file_count": 48,
+    "harvestable_text_file_count": 77
   },
   "status": "candidate",
-  "summary": "Safe source map for auto_learning_agent: 9 harvestable areas, led by scripts, tests, ., backups, .codex, config, .cursor, master.",
+  "summary": "Safe source map for auto_learning_agent: 8 harvestable areas, led by scripts, tests, ., .codex, config, .cursor, master, knowledge.",
   "tags": [
     "architecture-map",
     "auto_learning_agent",

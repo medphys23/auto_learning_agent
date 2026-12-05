@@ -19,32 +19,33 @@ Inherits cross-repo patterns from `~/.codex/skills.md`. Dual canonical: mirror e
 4. Preserve generated reports as ignored local artifacts unless the user explicitly asks to track them.
 5. For repository knowledge expansion, harvest only clean repos into candidate records and use coverage reports to explain blocked dirty repos.
 6. Treat `auto_learning_agent` as the only dirty-harvest exception because orchestrator runs regenerate local state, reports, candidates, and master previews; the exception is configured with `allow_dirty_harvest = true`.
-7. For unattended local operation, run `scripts\run_orchestrator_pipeline.py --preview`; use `--apply-global --confirm-global-write` only for explicit global publication.
-8. Run `scripts\audit_dependency_catalog.py` when checking whether dependency manifests are reflected in repo/global stack catalogs; treat missing packages as review flags, not automatic promotion.
+7. For unattended local operation, run `scripts\pipeline\run_orchestrator_pipeline.py --preview`; use `--apply-global --confirm-global-write` only for explicit global publication.
+8. Run `scripts\pipeline\audit_dependency_catalog.py` when checking whether dependency manifests are reflected in repo/global stack catalogs; treat missing packages as review flags, not automatic promotion.
 9. Use `--profile optimized` for the token-optimized profile; pair it with global apply only when `config/context-optimization.toml` allows it and the user explicitly provides `--confirm-global-write`.
 10. Global publication keeps only the newest 2 backup roots under `backups/global-sync/` by default; override with `--backup-keep N` only when the user explicitly asks.
 11. Read colorized pipeline output: green `CLEAN`, yellow `DIRTY`, red `BLOCKED`.
+12. `scripts\pipeline\apply-everything.ps1` upgrades lockfiles in owned registered repos and moves single-major Node pins (`.nvmrc`, `engines.node`, and the matching instruction lines) to the current Active LTS before harvest. Third-party reference repos are skipped. Pass `-SkipLockfiles` to leave those files unchanged.
 
 **Verification:**
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe scripts\validate_codex_config.py
-.\.venv\Scripts\python.exe scripts\audit_global_instructions.py
-.\.venv\Scripts\python.exe scripts\audit_context_budget.py
-.\.venv\Scripts\python.exe scripts\discover_repositories.py
-.\.venv\Scripts\python.exe scripts\harvest_repositories.py
-.\.venv\Scripts\python.exe scripts\audit_dependency_catalog.py
-.\.venv\Scripts\python.exe scripts\retrieve_knowledge.py --query orsi --status candidate
-.\.venv\Scripts\python.exe scripts\retrieve_knowledge_for_repo.py --cwd .
-.\.venv\Scripts\python.exe scripts\synthesize_top_level_instructions.py --preview --profile legacy
-.\.venv\Scripts\python.exe scripts\synthesize_top_level_instructions.py --preview --profile optimized
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile legacy
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized
-.\.venv\Scripts\python.exe scripts\propagate_orchestrator_retrieval_hints.py
-.\.venv\Scripts\python.exe scripts\run_optimized_knowledge_cycle.py --strict
-.\.venv\Scripts\python.exe scripts\run_optimized_cutover.py --allow-dirty
-.\.venv\Scripts\python.exe scripts\run_orchestrator_pipeline.py --preview --profile legacy
-.\.venv\Scripts\python.exe scripts\run_orchestrator_pipeline.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_config.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_global_instructions.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_context_budget.py
+.\.venv\Scripts\python.exe scripts\pipeline\discover_repositories.py
+.\.venv\Scripts\python.exe scripts\pipeline\harvest_repositories.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_dependency_catalog.py
+.\.venv\Scripts\python.exe scripts\pipeline\retrieve_knowledge.py --query orsi --status candidate
+.\.venv\Scripts\python.exe scripts\pipeline\retrieve_knowledge_for_repo.py --cwd .
+.\.venv\Scripts\python.exe scripts\publication\synthesize_top_level_instructions.py --preview --profile legacy
+.\.venv\Scripts\python.exe scripts\publication\synthesize_top_level_instructions.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile legacy
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\publication\propagate_orchestrator_retrieval_hints.py
+.\.venv\Scripts\python.exe scripts\pipeline\run_optimized_knowledge_cycle.py --strict
+.\.venv\Scripts\python.exe scripts\pipeline\run_optimized_cutover.py --allow-dirty
+.\.venv\Scripts\python.exe scripts\pipeline\run_orchestrator_pipeline.py --preview --profile legacy
+.\.venv\Scripts\python.exe scripts\pipeline\run_orchestrator_pipeline.py --preview --profile optimized
 git status --short --ignored
 ```
 
@@ -62,6 +63,8 @@ git status --short --ignored
 - 2026-07-09: Optimized profile became the default local profile with guarded global apply, slim global skills index generation, repo-scoped retrieval, repo hint previews, and a manual optimized knowledge cycle.
 - 2026-07-09: Added one-command optimized cutover wrapper for harvest, readiness, preview, and optional confirmed global publication.
 - 2026-10-04: APPLY-EVERYTHING startup logs use Rich. The knowledge cycle and Graphify refresh keep one live line (spinner, current item, rate, elapsed, remaining, saved, deferred) and print event lines above it.
+- 2026-12-05: APPLY-EVERYTHING now upgrades owned-repo lockfiles to the newest release and moves single-major Node pins to the current Active LTS before harvest. `-SkipLockfiles` opts out. Third-party reference repos stay unchanged.
+- 2026-12-05: Repo cleanup moved scripts into `scripts/lib`, `scripts/pipeline`, `scripts/publication`, and `scripts/graphify`; agent/skill sources live under `agents/` and `skills/` only.
 
 ### Governed Graphify integration
 
@@ -70,18 +73,18 @@ git status --short --ignored
 **Steps:**
 1. Install the user-local CLI with `uv tool install graphifyy` (>= 0.9.34); do not add it as a repository dependency. The sibling clone `C:\Users\ppyxe\Documents\GitHub\graphify` is a read-only upstream reference registered with `graphify_cycle = false`.
 2. Bootstrap registered repositories with the guarded Graphify propagation command; keep all `graphify-out/` artifacts ignored and local. Reference-only repositories are never written.
-3. Run `scripts\run_graphify_cycle.py` to update per-repository graphs and the federated graph with two concurrent repositories. Incremental refresh preserves the upstream shrink-guard; `--force` is the intentional full-rebuild escape hatch. Each built graph gets an advisory `diagnose multigraph` health check recorded in the cycle summary.
+3. Run `scripts\graphify\run_graphify_cycle.py` to update per-repository graphs and the federated graph with two concurrent repositories. Incremental refresh preserves the upstream shrink-guard; `--force` is the intentional full-rebuild escape hatch. Each built graph gets an advisory `diagnose multigraph` health check recorded in the cycle summary.
 4. Opt-in surfaces: `--semantic` adds document extraction only for repositories with `graphify_semantic = true`, non-sensitive risk tags, and an LLM backend key in the environment; `--wiki` exports agent-crawlable wikis under `graphify-out/`.
-5. Query federated scope by default with `scripts\query_graph.py`; use local or repository scope when exact context is needed, add `--directed` to `path` traces when call direction matters, then verify conclusions in source and tests. `scripts\run_graphify_mcp.py` serves a local graph over MCP stdio for interactive sessions.
+5. Query federated scope by default with `scripts\graphify\query_graph.py`; use local or repository scope when exact context is needed, add `--directed` to `path` traces when call direction matters, then verify conclusions in source and tests. `scripts\graphify\run_graphify_mcp.py` serves a local graph over MCP stdio for interactive sessions.
 6. Dirty and risk-tagged repositories may contribute code-only graphs, but dirty state remains ineligible for knowledge promotion. Remote/URL ingestion, live-database, media, cloud, and global-graph features remain gated behind separate approval.
 
 **Verification:**
 ```powershell
 graphify --version
-.\.venv\Scripts\python.exe scripts\propagate_graphify_integration.py
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py
-.\.venv\Scripts\python.exe scripts\query_graph.py query "How does repository knowledge propagation work?"
-.\scripts\run-startup.ps1
+.\.venv\Scripts\python.exe scripts\graphify\propagate_graphify_integration.py
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "How does repository knowledge propagation work?"
+.\scripts\pipeline\run-startup.ps1
 ```
 
 **Iteration notes:**
@@ -92,21 +95,21 @@ graphify --version
 **Triggered by:** Routine refresh of graphs, harvested knowledge, optimized globals, or cross-repo architecture queries.
 
 **Steps:**
-1. From repo root, run `.\scripts\run-startup.ps1` for preview-only cycle. Discovery auto-registers new GitHub checkouts into `config\repositories.toml` before graphify and harvest.
+1. From repo root, run `.\scripts\pipeline\run-startup.ps1` for preview-only cycle. Discovery auto-registers new GitHub checkouts into `config\repositories.toml` before graphify and harvest.
 2. Review `reports\optimized-cutover-readiness.md` and `reports\graphify-cycle-summary.md`.
-3. Apply globals with `.\scripts\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite` when reports look correct.
+3. Apply globals with `.\scripts\pipeline\run-startup.ps1 -ApplyGlobal -ConfirmGlobalWrite` when reports look correct.
 4. Optionally add `-ApplyRepoHints -ConfirmRepoWrite` to refresh registered repo retrieval hints.
 5. For a single drag-and-drop apply of cycle + globals + repo hints + Graphify policy files, drop `APPLY-EVERYTHING.cmd` into the terminal, press Enter, and type `APPLY` (or pass `-Yes`).
-6. Query architecture with `scripts\query_graph.py`; verify exact behavior in source.
+6. Query architecture with `scripts\graphify\query_graph.py`; verify exact behavior in source.
 
 **Verification:**
 ```powershell
-.\scripts\run-startup.ps1
-.\.venv\Scripts\python.exe scripts\query_graph.py query "How does harvesting use graphs?" --scope local
+.\scripts\pipeline\run-startup.ps1
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "How does harvesting use graphs?" --scope local
 ```
 
 **Iteration notes:**
-- 2026-08-09: Added root `APPLY-EVERYTHING.cmd` / `scripts\apply-everything.ps1` as the drag-and-drop full-apply launcher (typed `APPLY` confirmation; includes Graphify propagation).
+- 2026-08-09: Added root `APPLY-EVERYTHING.cmd` / `scripts\pipeline\apply-everything.ps1` as the drag-and-drop full-apply launcher (typed `APPLY` confirmation; includes Graphify propagation).
 - 2026-08-03: Startup discovery now passes `--write-registry` so new folders under `Documents\GitHub` are registered automatically before graphify and harvest; existing registry scope, risk tags, enabled state, and notes are preserved.
 - 2026-07-11: Added `run-startup.ps1` / `run_startup.py` as the one-command operator entrypoint; global publish now includes `07-graphify.mdc` and gates GPT-5.6 parent model on runtime smoke unless explicitly forced or skipped.
 
@@ -125,9 +128,9 @@ graphify --version
 
 **Verification:**
 ```powershell
-.\.venv\Scripts\python.exe scripts\validate_codex_config.py
-.\.venv\Scripts\python.exe scripts\validate_codex_routing.py
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized --agents-only
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_config.py
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_routing.py
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized --agents-only
 ```
 
 **Iteration notes:**
@@ -145,22 +148,22 @@ graphify --version
 - Cross-repo hint writes require both `--apply --confirm-repo-write` and `allow_other_repository_writes = true`.
 
 **Steps:**
-1. Run `scripts\run_optimized_knowledge_cycle.py` to refresh discovery, harvest, optimized synthesis, context budget, and readiness reports.
+1. Run `scripts\pipeline\run_optimized_knowledge_cycle.py` to refresh discovery, harvest, optimized synthesis, context budget, and readiness reports.
 2. Review `reports\optimized-cutover-readiness.md`; treat `NO-GO` as a blocker for global cutover.
-3. Preview optimized publication with `scripts\publish_global_rules.py --preview --profile optimized`.
-4. Use `scripts\retrieve_knowledge_for_repo.py --cwd <repo>` from registered repositories when optimized instructions point to the central catalog.
-5. Preview repo hint propagation with `scripts\propagate_orchestrator_retrieval_hints.py`; do not apply without explicit approval.
-6. For approved global cutover, run `scripts\publish_global_rules.py --apply --confirm-global-write --profile optimized`; verify backups under `backups\global-sync\` and `backups\legacy-pre-optimized\`.
-7. For the single-command path, run `scripts\run_optimized_cutover.py`; add `--allow-dirty` to bypass only dirty-repo blockers, and add `--apply --confirm-global-write` only when global publication and registered repo hint propagation are explicitly approved.
+3. Preview optimized publication with `scripts\publication\publish_global_rules.py --preview --profile optimized`.
+4. Use `scripts\pipeline\retrieve_knowledge_for_repo.py --cwd <repo>` from registered repositories when optimized instructions point to the central catalog.
+5. Preview repo hint propagation with `scripts\publication\propagate_orchestrator_retrieval_hints.py`; do not apply without explicit approval.
+6. For approved global cutover, run `scripts\publication\publish_global_rules.py --apply --confirm-global-write --profile optimized`; verify backups under `backups\global-sync\` and `backups\legacy-pre-optimized\`.
+7. For the single-command path, run `scripts\pipeline\run_optimized_cutover.py`; add `--allow-dirty` to bypass only dirty-repo blockers, and add `--apply --confirm-global-write` only when global publication and registered repo hint propagation are explicitly approved.
 
 **Verification:**
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe scripts\run_optimized_knowledge_cycle.py --strict
-.\.venv\Scripts\python.exe scripts\run_optimized_cutover.py --allow-dirty
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized
-.\.venv\Scripts\python.exe scripts\propagate_orchestrator_retrieval_hints.py
-.\.venv\Scripts\python.exe scripts\audit_context_budget.py
+.\.venv\Scripts\python.exe scripts\pipeline\run_optimized_knowledge_cycle.py --strict
+.\.venv\Scripts\python.exe scripts\pipeline\run_optimized_cutover.py --allow-dirty
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized
+.\.venv\Scripts\python.exe scripts\publication\propagate_orchestrator_retrieval_hints.py
+.\.venv\Scripts\python.exe scripts\pipeline\audit_context_budget.py
 ```
 
 **Iteration notes:**
@@ -169,4 +172,4 @@ graphify --version
 
 ### UI Design Engineering
 
-Use [`ui-design-engineering`](.agents/skills/ui-design-engineering/SKILL.md) for substantial frontend design, implementation, or visual review. Delegate `ui_design_engineer` with an explicit mode and scope. See the [operator guide](docs/ui-design-engineer.md) for verification and publication.
+Use [`ui-design-engineering`](skills/ui-design-engineering/SKILL.md) for substantial frontend design, implementation, or visual review. Delegate `ui_design_engineer` with an explicit mode and scope. See the [operator guide](docs/ui-design-engineer.md) for verification and publication.

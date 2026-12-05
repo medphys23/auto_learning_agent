@@ -27,7 +27,8 @@ alwaysApply: true
 | R statistics | tidyverse, survival, lme4, renv | Any `.R` repo | No raw PHI in commits |
 | Next.js medical site | Next.js, TypeScript, Tailwind, Zod, Vitest, Playwright e2e | X_booking (`dev01`) | `ACTIVE_CLIENT` config; Google iframe booking; not WordPress |
 | Playwright Python scrape | playwright, bs4, openpyxl, tqdm | X_booking (`scraping`) | Two-phase discover→enrich; `scrape.json` checkpoint; `atomic_io`; resume launchers; no committed contact data |
-| Terminal progress | tqdm | All long Python jobs | Required; `05-tqdm-progress.mdc` |
+| Terminal progress | tqdm or rich | Jobs the user waits on | Live item, finished/total, rate, ticking elapsed, ETA, saved and deferred; `08-operator-progress-logs.mdc` |
+| Orchestrator startup pipeline | rich | auto_learning_agent | Live progress for the startup cycle: spinner, current step, rate, elapsed time, and saved/deferred counts |
 | Orchestrator startup pipeline | tqdm, colorama | auto_learning_agent | Progress bars plus colorized clean/dirty/blocked repository status; repo-local `.venv` only |
 
 ## Office COM essentials
@@ -36,6 +37,7 @@ alwaysApply: true
 - `Visible = False`, `DisplayAlerts = 0` on Word; `Quit()` in `finally`.
 - Handle `PermissionError` on locked deliverables; kill orphan `POWERPNT.EXE` / `WINWORD.EXE` after failed runs.
 - Edit `source/` or builders — not hand-tweak `deliverables/` unless one-off.
+- Unless a user-supplied template or publisher specification overrides it, first-level Word bullets use a real Word list with marker position 0.64 cm, text position 1.27 cm, and hanging indent 0.63 cm. Increment marker and text positions by 0.64 cm per nested level while preserving the 0.63 cm hanging indent.
 
 ## R / math (when introducing numerics)
 

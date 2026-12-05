@@ -30,15 +30,13 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "567523b8b47506c8dc11b6beda0a5f49cdd269f0",
+    "source_commit": "4f84475403b6c8056238cf4d18f200eb3912884b",
     "source_paths": [
       "AGENTS.md",
       "tests/fixtures/ui_design_browser_smoke.py",
       "tests/test_audit_prose.py",
       "tests/test_orchestrator_mvp.py",
-      "tests/test_ui_design_engineer.py",
-      "tests/test_windows_drive_audit.py",
-      "tests/test_windows_storage_audit.py"
+      "tests/test_ui_design_engineer.py"
     ],
     "source_repository": "C:\\Users\\ppyxe\\Documents\\GitHub\\auto_learning_agent",
     "task_or_issue": "local-github-repository-analysis",
@@ -52,19 +50,17 @@
     "Do not claim production readiness from deployment files alone."
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:27:54Z",
+    "created_at": "2026-12-05T19:39:16Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       "AGENTS.md",
       "tests/fixtures/ui_design_browser_smoke.py",
       "tests/test_audit_prose.py",
       "tests/test_orchestrator_mvp.py",
-      "tests/test_ui_design_engineer.py",
-      "tests/test_windows_drive_audit.py",
-      "tests/test_windows_storage_audit.py"
+      "tests/test_ui_design_engineer.py"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:27:54Z"
+    "updated_at": "2026-12-05T19:39:16Z"
   },
   "reuse": {
     "failed_reuse_count": 0,
@@ -77,7 +73,7 @@
   ],
   "scope": "repository",
   "status": "candidate",
-  "summary": "Verification profile for auto_learning_agent: 23 AGENTS command(s), 6 test signal(s), 0 CI signal(s), 0 deployment signal(s).",
+  "summary": "Verification profile for auto_learning_agent: 23 AGENTS command(s), 4 test signal(s), 0 CI signal(s), 0 deployment signal(s).",
   "tags": [
     "auto_learning_agent",
     "ci",
@@ -98,9 +94,7 @@
       "tests/fixtures/ui_design_browser_smoke.py",
       "tests/test_audit_prose.py",
       "tests/test_orchestrator_mvp.py",
-      "tests/test_ui_design_engineer.py",
-      "tests/test_windows_drive_audit.py",
-      "tests/test_windows_storage_audit.py"
+      "tests/test_ui_design_engineer.py"
     ]
   },
   "title": "auto_learning_agent verification, tests, CI, and deployment signals",
@@ -117,27 +111,27 @@
   ],
   "verification_commands": [
     ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests",
-    ".\\.venv\\Scripts\\python.exe scripts\\validate_codex_config.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\audit_global_instructions.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\audit_context_budget.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\discover_repositories.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\harvest_repositories.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\audit_dependency_catalog.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\retrieve_knowledge.py --query orsi --status candidate",
-    ".\\.venv\\Scripts\\python.exe scripts\\retrieve_knowledge_for_repo.py --cwd .",
-    ".\\.venv\\Scripts\\python.exe scripts\\synthesize_top_level_instructions.py --preview --profile legacy",
-    ".\\.venv\\Scripts\\python.exe scripts\\synthesize_top_level_instructions.py --preview --profile optimized",
-    ".\\.venv\\Scripts\\python.exe scripts\\publish_global_rules.py --preview --profile legacy",
-    ".\\.venv\\Scripts\\python.exe scripts\\publish_global_rules.py --preview --profile optimized",
-    ".\\.venv\\Scripts\\python.exe scripts\\propagate_orchestrator_retrieval_hints.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\propagate_graphify_integration.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\run_graphify_cycle.py",
-    ".\\.venv\\Scripts\\python.exe scripts\\query_graph.py query \"How does repository knowledge propagation work?\"",
-    ".\\scripts\\run-startup.ps1",
-    ".\\.venv\\Scripts\\python.exe scripts\\run_startup.py --help",
-    ".\\.venv\\Scripts\\python.exe scripts\\run_optimized_cutover.py --allow-dirty",
-    ".\\.venv\\Scripts\\python.exe scripts\\run_orchestrator_pipeline.py --preview --profile legacy",
-    ".\\.venv\\Scripts\\python.exe scripts\\run_orchestrator_pipeline.py --preview --profile optimized",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\validate_codex_config.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\audit_global_instructions.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\audit_context_budget.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\discover_repositories.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\harvest_repositories.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\audit_dependency_catalog.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\retrieve_knowledge.py --query orsi --status candidate",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\retrieve_knowledge_for_repo.py --cwd .",
+    ".\\.venv\\Scripts\\python.exe scripts\\publication\\synthesize_top_level_instructions.py --preview --profile legacy",
+    ".\\.venv\\Scripts\\python.exe scripts\\publication\\synthesize_top_level_instructions.py --preview --profile optimized",
+    ".\\.venv\\Scripts\\python.exe scripts\\publication\\publish_global_rules.py --preview --profile legacy",
+    ".\\.venv\\Scripts\\python.exe scripts\\publication\\publish_global_rules.py --preview --profile optimized",
+    ".\\.venv\\Scripts\\python.exe scripts\\publication\\propagate_orchestrator_retrieval_hints.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\graphify\\propagate_graphify_integration.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\graphify\\run_graphify_cycle.py",
+    ".\\.venv\\Scripts\\python.exe scripts\\graphify\\query_graph.py query \"How does repository knowledge propagation work?\"",
+    ".\\scripts\\pipeline\\run-startup.ps1",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\run_startup.py --help",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\run_optimized_cutover.py --allow-dirty",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\run_orchestrator_pipeline.py --preview --profile legacy",
+    ".\\.venv\\Scripts\\python.exe scripts\\pipeline\\run_orchestrator_pipeline.py --preview --profile optimized",
     "git status --short --ignored"
   ]
 }

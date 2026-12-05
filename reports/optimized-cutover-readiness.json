@@ -71,16 +71,13 @@
       {
         "dirty_count": 2,
         "id": "xenios-finances"
-      },
-      {
-        "dirty_count": 6,
-        "id": "xmed"
       }
     ],
     "harvested_repositories": [
       "auto_learning_agent",
       "graphify",
-      "orsi"
+      "orsi",
+      "xmed"
     ],
     "missing_required_record_families": {}
   },
@@ -93,7 +90,7 @@
       "passed": true
     },
     {
-      "detail": "7857/8192 bytes",
+      "detail": "7856/8192 bytes",
       "name": "optimized_agents_within_byte_budget",
       "passed": true
     },
@@ -113,23 +110,23 @@
       "passed": true
     },
     {
-      "detail": "delta=10378",
+      "detail": "delta=505",
       "name": "optimized_tokens_materially_below_legacy",
       "passed": true
     },
     {
-      "detail": "18 dirty blocker(s)",
+      "detail": "17 dirty blocker(s)",
       "name": "no_dirty_blockers",
       "passed": false
     }
   ],
-  "generated_at": "2026-11-20T20:31:55Z",
+  "generated_at": "2026-12-05T19:43:29Z",
   "optimized_agents_exists": true,
-  "optimized_agents_sha256": "18b037d9f5de4e6b21c495663de7e2f88a6b7c8f8ff98d395dfd03c89c2deb70",
+  "optimized_agents_sha256": "7ab2c67df9b88368a3dcf0770232d31f905350f772ba5c6086c8da7c308a9689",
   "requires_explicit_user_approval": true,
   "token_delta": {
-    "delta_tokens": 10378,
-    "legacy_master_agents_estimated_tokens": 12323,
+    "delta_tokens": 505,
+    "legacy_master_agents_estimated_tokens": 2450,
     "materially_below_legacy": true,
     "optimized_master_agents_estimated_tokens": 1945
   }

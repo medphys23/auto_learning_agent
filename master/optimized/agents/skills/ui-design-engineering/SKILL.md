@@ -12,5 +12,6 @@ Read the repository's instructions and any existing design guide. Use Graphify f
 - Use the [design brief](references/design-brief.md) to identify the design system and decide which patterns to reuse.
 - Use the [visual workflow](references/visual-workflow.md) for browser inspection, comparison, responsive checks, and regression tests.
 - Use the [quality rubric](references/quality-rubric.md) to rank defects and report readiness.
+- For new visual directions or unfamiliar tasks, use [template patterns](references/template-patterns.md) to find live examples by user task and turn them into project-specific options.
 
 Keep screenshots local and use synthetic data. Return verified reusable lessons to the parent as candidate evidence with provenance, applicability, and rollback. Keep brand assets, private data, screenshots, and unverified preferences out of shared knowledge.

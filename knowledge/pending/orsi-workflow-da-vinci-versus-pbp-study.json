@@ -40,7 +40,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "a6fa3a1dd1bd54a839e39de754261fef6faae6c7",
+    "source_commit": "c138270a82be86733a54e53bced52380214ef4a4",
     "source_paths": [
       "skills.md"
     ],
@@ -71,13 +71,13 @@
     "- 2026-09-07: Archived the exact investigator-edited protocol v5 and promoted protocol v6 with 28 sequential retained sections and governed Word-list geometry. Added a two-sheet 104-row supervisor-review derivative while preserving the 18-s"
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:31:27Z",
+    "created_at": "2026-12-05T19:43:01Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       "skills.md"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:31:27Z"
+    "updated_at": "2026-12-05T19:43:01Z"
   },
   "reuse": {
     "failed_reuse_count": 0,

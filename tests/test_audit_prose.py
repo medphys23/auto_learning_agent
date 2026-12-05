@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT_SCRIPT = ROOT / "templates" / "skills" / "humanize-text" / "scripts" / "audit_prose.py"
+AUDIT_SCRIPT = ROOT / "skills" / "humanize-text" / "scripts" / "audit_prose.py"
 sys.path.insert(0, str(AUDIT_SCRIPT.parent))
 
 import audit_prose  # noqa: E402

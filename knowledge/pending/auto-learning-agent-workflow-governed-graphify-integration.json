@@ -30,7 +30,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "567523b8b47506c8dc11b6beda0a5f49cdd269f0",
+    "source_commit": "4f84475403b6c8056238cf4d18f200eb3912884b",
     "source_paths": [
       "skills.md"
     ],
@@ -43,20 +43,20 @@
   "procedure": [
     "1. Install the user-local CLI with `uv tool install graphifyy` (>= 0.9.34); do not add it as a repository dependency. The sibling clone `C:\\Users\\ppyxe\\Documents\\GitHub\\graphify` is a read-only upstream reference registered with `graphify_c",
     "2. Bootstrap registered repositories with the guarded Graphify propagation command; keep all `graphify-out/` artifacts ignored and local. Reference-only repositories are never written.",
-    "3. Run `scripts\\run_graphify_cycle.py` to update per-repository graphs and the federated graph with two concurrent repositories. Incremental refresh preserves the upstream shrink-guard; `--force` is the intentional full-rebuild escape hatch",
+    "3. Run `scripts\\graphify\\run_graphify_cycle.py` to update per-repository graphs and the federated graph with two concurrent repositories. Incremental refresh preserves the upstream shrink-guard; `--force` is the intentional full-rebuild esc",
     "4. Opt-in surfaces: `--semantic` adds document extraction only for repositories with `graphify_semantic = true`, non-sensitive risk tags, and an LLM backend key in the environment; `--wiki` exports agent-crawlable wikis under `graphify-out/",
-    "5. Query federated scope by default with `scripts\\query_graph.py`; use local or repository scope when exact context is needed, add `--directed` to `path` traces when call direction matters, then verify conclusions in source and tests. `scri",
+    "5. Query federated scope by default with `scripts\\graphify\\query_graph.py`; use local or repository scope when exact context is needed, add `--directed` to `path` traces when call direction matters, then verify conclusions in source and tes",
     "6. Dirty and risk-tagged repositories may contribute code-only graphs, but dirty state remains ineligible for knowledge promotion. Remote/URL ingestion, live-database, media, cloud, and global-graph features remain gated behind separate app",
     "- 2026-08-06: Cloned upstream `Graphify-Labs/graphify` as a sibling reference repo; upgraded `graphifyy` to 0.9.34; replaced the shrink-guard-bypassing `update --force` refresh with guarded incremental `extract`; added diagnose health check"
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:27:54Z",
+    "created_at": "2026-12-05T19:39:16Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       "skills.md"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:27:54Z"
+    "updated_at": "2026-12-05T19:39:16Z"
   },
   "reuse": {
     "failed_reuse_count": 0,

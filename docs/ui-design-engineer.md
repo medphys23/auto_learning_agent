@@ -16,12 +16,12 @@ For IMPLEMENT, name owned files or components and specify the workflows and perm
 
 ## Maintain and verify
 
-The project agent lives in `.codex/agents/` with a matching registration in `.codex/config.toml`. Edit [the canonical agent](../.codex/agents/ui_design_engineer.toml) and [the skill in `.agents/skills/`](../.agents/skills/ui-design-engineering/SKILL.md). Optimized synthesis produces the registration fragment, agent, and skill package under `master/optimized/`. For a new reusable reference, add it under the skill's `references/`, link it from `SKILL.md`, and add its relative path to `UI_SKILL_FILES` in the synthesis script. Keep repository-specific design decisions in the target repository, using its existing design guide or an optional `DESIGN.md`.
+The project agent lives in `agents/` (mirrored to `.codex/agents/` for local Codex) with a matching registration in `.codex/config.toml`. Edit [the canonical agent](../agents/ui_design_engineer.toml) and [the skill in `skills/`](../skills/ui-design-engineering/SKILL.md). Optimized synthesis produces the registration fragment, agent, and skill package under `master/optimized/`. For a new reusable reference, add it under the skill's `references/`, link it from `SKILL.md`, and add its relative path to `UI_SKILL_FILES` in the synthesis script. Keep repository-specific design decisions in the target repository, using its existing design guide or an optional `DESIGN.md`.
 
 Run the first two commands for configuration and publisher changes. The optional browser smoke command uses an existing Playwright installation and Chromium to verify a synthetic dashboard. Inspect matching baseline and refined images in its output folder. On a real frontend, use its own test routes, documented development command, and approved fixtures.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\validate_codex_config.py
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_config.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 py -3.11 tests/fixtures/ui_design_browser_smoke.py --output reports/ui-design-engineer/screenshots
 ```
@@ -31,13 +31,13 @@ The skill format follows Agent Skills. The browser workflow uses Playwright's gu
 ## Review, approve, and publish
 
 1. Review the canonical files and test output. Run the scoped preview and inspect `publication-preview.md` for planned paths, hashes, and rollback actions. Review `ui-design-engineer-config-merge-preview.md` for the registration diff.
-2. Obtain explicit approval for the listed Codex writes. Resolve any path or content collision with the file owner before rerunning the preview. Differing files in the same namespace stop the publisher.
+2. Obtain explicit approval for the listed Codex writes. Path collisions, linked targets, and duplicate agent names still stop the publisher. Same-path content updates to orchestrator-owned agent and skill files are planned and replaced on confirmed apply.
 3. After approval, run the second command and validate the installed settings with the third. Start a new Codex session and confirm the specialist can open the skill and complete a read-only AUDIT.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --preview --profile optimized --ui-design-engineer --reports-dir reports/ui-design-engineer
-.\.venv\Scripts\python.exe scripts\publish_global_rules.py --apply --confirm-global-write --profile optimized --ui-design-engineer --reports-dir reports/ui-design-engineer
-.\.venv\Scripts\python.exe scripts\validate_codex_config.py --global
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --preview --profile optimized --ui-design-engineer --reports-dir reports/ui-design-engineer
+.\.venv\Scripts\python.exe scripts\publication\publish_global_rules.py --apply --confirm-global-write --profile optimized --ui-design-engineer --reports-dir reports/ui-design-engineer
+.\.venv\Scripts\python.exe scripts\pipeline\validate_codex_config.py --global
 ```
 
 The scoped publisher targets Codex and adds only the specialist's registration. It stores rollback metadata under `backups/global-sync/` and marks newly created files with `.missing` entries. An identical repeat apply writes no global files. Use the scoped command for this rollout. The broader optimized publisher also includes the package, along with its existing Codex and Cursor targets.

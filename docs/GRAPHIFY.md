@@ -17,11 +17,11 @@ The graph remains local under `graphify-out/` and is ignored by Git. `.graphifyi
 
 ## One-command startup
 
-The recommended operator entrypoint is [`scripts/run-startup.ps1`](../scripts/run-startup.ps1):
+The recommended operator entrypoint is [`scripts/pipeline/run-startup.ps1`](../scripts/pipeline/run-startup.ps1):
 
 ```powershell
 cd C:\Users\ppyxe\Documents\GitHub\auto_learning_agent
-.\scripts\run-startup.ps1
+.\scripts\pipeline\run-startup.ps1
 ```
 
 That runs validation, Graphify refresh, harvest, optimized synthesis, readiness reporting, and global publication preview. Apply globals with `-ApplyGlobal -ConfirmGlobalWrite`. See the root [`README.md`](../README.md) for flags such as `-SkipGraphify` and `-SkipRuntimeSmoke`.
@@ -31,9 +31,9 @@ That runs validation, Graphify refresh, harvest, optimized synthesis, readiness 
 Bootstrap registered repositories once, then refresh their graphs and the federated graph:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\propagate_graphify_integration.py --apply --confirm-repo-write
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py --repo orsi --force
+.\.venv\Scripts\python.exe scripts\graphify\propagate_graphify_integration.py --apply --confirm-repo-write
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py --repo orsi --force
 ```
 
 Refresh behavior:
@@ -50,7 +50,7 @@ Refresh behavior:
 Semantic-document extraction is approved for repositories that opt in via `graphify_semantic = true` in `config/repositories.toml`. Enable it per run with:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py --semantic
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py --semantic
 ```
 
 Gates, all enforced by the cycle:
@@ -65,7 +65,7 @@ The post-build security scan and `.graphifyignore` preflight apply to semantic g
 ### Wiki export
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_graphify_cycle.py --wiki
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_cycle.py --wiki
 ```
 
 Writes agent-crawlable wikis (`index.md` plus one article per community) to `graphify-out/wiki/` in each built repository and next to the federated graph. Wikis live under ignored `graphify-out/` and are never committed. Startup and optimized cycles do not export wikis unless the flag is passed explicitly.
@@ -75,10 +75,10 @@ Writes agent-crawlable wikis (`index.md` plus one article per community) to `gra
 Query the federated graph by default, or select local/repository scope:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\query_graph.py query "Which repositories share authentication components?"
-.\.venv\Scripts\python.exe scripts\query_graph.py query "How is harvesting implemented?" --scope local
-.\.venv\Scripts\python.exe scripts\query_graph.py explain "DatabaseService" --repo practice-ops-dashboard
-.\.venv\Scripts\python.exe scripts\query_graph.py path "run_cycle" "merge_graphs" --scope local --directed
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "Which repositories share authentication components?"
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py query "How is harvesting implemented?" --scope local
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py explain "DatabaseService" --repo practice-ops-dashboard
+.\.venv\Scripts\python.exe scripts\graphify\query_graph.py path "run_cycle" "merge_graphs" --scope local --directed
 ```
 
 `path` supports `--directed`/`--undirected`. Headless `graphify extract` (0.9.34) writes undirected on-disk graphs and stores canonical caller→callee direction in per-edge `_src`/`_tgt` slots; the cycle namespaces those slots during federation so directed traces work on federated graphs too. `query` stays undirected by upstream design. Rebuilding with `--force` refreshes those direction slots after large refactors.
@@ -88,9 +88,9 @@ Query the federated graph by default, or select local/repository scope:
 For interactive agent sessions that prefer MCP tools over the CLI wrapper:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_graphify_mcp.py                 # federated graph
-.\.venv\Scripts\python.exe scripts\run_graphify_mcp.py --scope local
-.\.venv\Scripts\python.exe scripts\run_graphify_mcp.py --repo orsi
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_mcp.py                 # federated graph
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_mcp.py --scope local
+.\.venv\Scripts\python.exe scripts\graphify\run_graphify_mcp.py --repo orsi
 ```
 
 The launcher serves only local graph files over the stdio transport and is never started by the harvest or startup pipelines. HTTP transport and remote graphs remain gated.
@@ -111,7 +111,7 @@ After any graph answer, open actual source and use `rg` for exact code behavior,
 Preview eligible registered repositories:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\propagate_graphify_integration.py
+.\.venv\Scripts\python.exe scripts\graphify\propagate_graphify_integration.py
 ```
 
 Application requires both `--apply --confirm-repo-write` and `allow_other_repository_writes = true`. Dirty and risk-tagged repositories may receive code-only Graphify integration, but conflicting custom Graphify rules remain review-required and are never overwritten. Reference-only repositories (`graphify_cycle = false`) are always review-required and never written.
@@ -124,6 +124,6 @@ graphify uninstall --project --platform codex
 graphify cursor uninstall
 ```
 
-After a CLI upgrade, refresh the vendored skill by copying `skill-codex.md` and `skills/codex/references/` from the installed package into `.codex/skills/graphify/` and updating `.codex/skills/graphify/.graphify_version`, then confirm `MIN_GRAPHIFY_VERSION` in `scripts/run_graphify_cycle.py` still matches the verified floor.
+After a CLI upgrade, refresh the vendored skill by copying `skill-codex.md` and `skills/codex/references/` from the installed package into `.codex/skills/graphify/` and updating `.codex/skills/graphify/.graphify_version`, then confirm `MIN_GRAPHIFY_VERSION` in `scripts/graphify/run_graphify_cycle.py` still matches the verified floor.
 
 Remove local artifacts with `Remove-Item -Recurse -Force graphify-out` only when they are no longer needed. Do not modify `~/.codex/config.toml` as part of this integration.

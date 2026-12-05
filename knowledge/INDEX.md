@@ -2,7 +2,7 @@
 
 This index is the first stop for orchestrator knowledge retrieval. It summarizes safe, reusable repository knowledge and points to catalog records rather than loading raw repository contents.
 
-Generated: 2026-11-20T20:31:50Z
+Generated: 2026-12-05T19:43:23Z
 
 ## Coverage
 
@@ -28,7 +28,7 @@ Generated: 2026-11-20T20:31:50Z
 | video-fixer | blocked_dirty_worktree | 0 | yes | yes | yes | yes | 0 | 2 | yes |
 | x-booking | blocked_dirty_worktree | 0 | yes | yes | yes | yes | 6 | 12 | yes |
 | xenios-finances | blocked_dirty_worktree | 0 | yes | yes | yes | yes | 0 | 2 | yes |
-| xmed | blocked_dirty_worktree | 0 | yes | yes | yes | yes | 0 | 0 | no |
+| xmed | skipped | 4 | yes | yes | yes | yes | 0 | 0 | no |
 
 ## Catalog Summary
 

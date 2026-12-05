@@ -40,7 +40,7 @@
     "deployment_environment": "",
     "deployment_evidence": "",
     "production_observation_window": "",
-    "source_commit": "a6fa3a1dd1bd54a839e39de754261fef6faae6c7",
+    "source_commit": "c138270a82be86733a54e53bced52380214ef4a4",
     "source_paths": [
       "AGENTS.md"
     ],
@@ -54,13 +54,13 @@
     "npm run check"
   ],
   "provenance": {
-    "created_at": "2026-11-20T20:31:27Z",
+    "created_at": "2026-12-05T19:43:01Z",
     "created_by": "harvest_repositories.py",
     "derived_from": [
       "AGENTS.md"
     ],
     "supersedes": [],
-    "updated_at": "2026-11-20T20:31:27Z"
+    "updated_at": "2026-12-05T19:43:01Z"
   },
   "reuse": {
     "failed_reuse_count": 0,
